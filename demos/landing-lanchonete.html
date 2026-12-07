@@ -31,30 +31,63 @@ input:focus{outline:none;border-color:#e8590c}
 #ok{display:none;background:#d3f9d8;color:#1b5e20;padding:16px;border-radius:14px;font-weight:700}
 footer{background:#2b1d14;color:#bba;text-align:center;padding:26px;font-size:14px}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.prato{max-width:260px;font-size:100px}}
+.rev{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.rev.vis{opacity:1;transform:none}.tilt{transition:transform .2s ease,box-shadow .3s}
+header{position:sticky;top:0;z-index:20;background:rgba(255,248,239,.88);backdrop-filter:blur(8px);transition:box-shadow .3s}
+.hero{position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);z-index:0;animation:vaga 14s ease-in-out infinite alternate}
+.hero::before{width:420px;height:420px;background:#ffb703;opacity:.45;left:-120px;top:-100px}
+.hero::after{width:380px;height:380px;background:#e8590c;opacity:.28;right:-80px;bottom:-120px;animation-delay:-6s}
+@keyframes vaga{to{transform:translate(70px,50px) scale(1.15)}}
+.hero>*{position:relative;z-index:1}
+.hero h1 em{background:linear-gradient(90deg,#e8590c,#ffb703,#e8590c);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilha 4s linear infinite}
+@keyframes brilha{to{background-position:200% 0}}
+.hero h1,.hero p,.hero .btn{animation:sobe .9s ease both}.hero p{animation-delay:.15s}.hero .btn{animation-delay:.3s}
+@keyframes sobe{from{opacity:0;transform:translateY(24px)}}
+.prato-box{position:relative;max-width:420px;margin:auto;width:100%}
+.prato{animation:flutua 5s ease-in-out infinite;position:relative}
+@keyframes flutua{50%{transform:translateY(-16px) rotate(2deg)}}
+.prato::before{content:"";position:absolute;inset:-18px;border-radius:50%;border:2px dashed rgba(232,89,12,.55);animation:gira 22s linear infinite}
+.prato::after{content:"Burger do Zé";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:34px;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.35);letter-spacing:-.02em}
+@keyframes gira{to{transform:rotate(360deg)}}
+.chip{position:absolute;background:#fff;color:#2b1d14;font-weight:800;font-size:13px;padding:9px 16px;border-radius:999px;box-shadow:0 10px 26px rgba(43,29,20,.18);animation:flutua 4s ease-in-out infinite;white-space:nowrap}
+.chip:nth-child(2){left:-4%;top:12%}.chip:nth-child(3){right:-4%;top:76%;animation-delay:-1.4s}.chip:nth-child(4){left:6%;bottom:6%;animation-delay:-2.6s}
+.btn{transition:transform .2s,box-shadow .2s,background .2s}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(232,89,12,.4)}
+.btn.pulsa{animation:pulsa 2.2s infinite}@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(232,89,12,.5)}70%{box-shadow:0 0 0 16px rgba(232,89,12,0)}100%{box-shadow:0 0 0 0 rgba(232,89,12,0)}}
+.corre{overflow:hidden;background:#e8590c;color:#fff;padding:14px 0;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:14px}
+.corre div{display:flex;width:max-content;animation:desliza 26s linear infinite}.corre span{padding:0 30px;white-space:nowrap}.corre span::after{content:"";display:inline-block;width:8px;height:8px;background:#ffd166;border-radius:50%;margin-left:60px}
+@keyframes desliza{to{transform:translateX(-50%)}}
+.item{transition:box-shadow .3s}.item:hover{box-shadow:0 22px 46px rgba(232,89,12,.22)}
+.item .e{display:inline-block;background:#fff1e6;border-radius:12px;padding:6px 14px}
+.dep blockquote{transition:transform .25s}.dep blockquote:hover{transform:translateY(-6px) rotate(-.6deg)}
+.cta-fixo{position:fixed;right:18px;bottom:18px;z-index:30}
 </style></head><body>
 <div class="demo-bar"><span>Demonstração de landing page · conteúdo fictício</span><a href="../index.html#catalogo">← Voltar ao catálogo</a></div>
 <header><div class="logo">Burger do Zé</div><a class="btn" href="#pedido">Peça agora</a></header>
 <div class="hero">
   <div><h1>O hambúrguer que <em>você lembra</em> no dia seguinte</h1>
   <p>Carne na chapa, pão feito na casa e molho secreto. Entrega rápida na cidade toda.</p>
-  <a class="btn" href="#pedido">Quero o meu</a></div>
-  <div class="prato"></div>
+  <a class="btn pulsa" href="#pedido">Quero o meu</a></div>
+  <div class="prato-box"><div class="prato"></div><span class="chip">Carne na chapa</span><span class="chip">Cheddar derretido</span><span class="chip">Pão da casa</span></div>
 </div>
-<div class="faixa"><div><b>4,9</b>nota dos clientes</div><div><b>30 min</b>entrega média</div><div><b>+2.000</b>pedidos por mês</div></div>
-<section><h2>Mais pedidos</h2>
+<div class="faixa"><div><b class="conta">4,9</b>nota dos clientes</div><div><b class="conta">30 min</b>entrega média</div><div><b class="conta">+2.000</b>pedidos por mês</div></div>
+<div class="corre"><div><span>Aberto todos os dias</span><span>Entrega em 30 minutos</span><span>Molho secreto da casa</span><span>Pão feito na hora</span><span>Aberto todos os dias</span><span>Entrega em 30 minutos</span><span>Molho secreto da casa</span><span>Pão feito na hora</span></div></div>
+<section><h2 class="rev">Mais pedidos</h2>
   <div class="cards">
-    <div class="item"><div class="e">01</div><h3>Clássico</h3><p>Carne 160 g, queijo, alface e molho da casa.</p><div class="p">R$ 24</div></div>
-    <div class="item"><div class="e">02</div><h3>Bacon Total</h3><p>Dobro de bacon crocante e cheddar.</p><div class="p">R$ 31</div></div>
-    <div class="item"><div class="e">03</div><h3>Combo Família</h3><p>3 hambúrgueres, batata grande e refri 2 L.</p><div class="p">R$ 79</div></div>
+    <div class="item rev tilt"><div class="e">01</div><h3>Clássico</h3><p>Carne 160 g, queijo, alface e molho da casa.</p><div class="p">R$ 24</div></div>
+    <div class="item rev tilt"><div class="e">02</div><h3>Bacon Total</h3><p>Dobro de bacon crocante e cheddar.</p><div class="p">R$ 31</div></div>
+    <div class="item rev tilt"><div class="e">03</div><h3>Combo Família</h3><p>3 hambúrgueres, batata grande e refri 2 L.</p><div class="p">R$ 79</div></div>
   </div></section>
-<section class="dep"><h2>Quem pede, volta</h2>
+<section class="dep"><h2 class="rev">Quem pede, volta</h2>
   <div class="cards">
-    <blockquote>“Chegou quente e no horário. Virei cliente fiel.”<cite>Marina, Centro</cite></blockquote>
-    <blockquote>“O Bacon Total é covardia. Melhor da cidade.”<cite>Rafael, Bairro Novo</cite></blockquote>
+    <blockquote class="rev">“Chegou quente e no horário. Virei cliente fiel.”<cite>Marina, Centro</cite></blockquote>
+    <blockquote class="rev">“O Bacon Total é covardia. Melhor da cidade.”<cite>Rafael, Bairro Novo</cite></blockquote>
   </div></section>
-<section id="pedido"><h2>Faça seu pedido</h2>
+<section id="pedido"><h2 class="rev">Faça seu pedido</h2>
   <form id="f"><input required placeholder="Seu nome"><input required placeholder="WhatsApp com DDD"><button class="btn">Enviar pedido</button>
   <div id="ok">Recebemos! Em instantes chamamos você no WhatsApp. (demonstração: nada foi enviado)</div></form></section>
 <footer>Burger do Zé · Rua Exemplo, 123 · Aberto todos os dias, 18h às 23h</footer>
 <script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block';this.querySelector('button').disabled=true})</script>
+<a class="btn pulsa cta-fixo" href="#pedido">Peça agora</a>
+<script src="efeitos.js?v=1"></script>
+<script>addEventListener("scroll",function(){document.querySelector("header").style.boxShadow=scrollY>10?"0 8px 24px rgba(43,29,20,.12)":"none"})</script>
 </body></html>

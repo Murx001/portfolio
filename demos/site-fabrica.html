@@ -33,21 +33,48 @@ button{background:#0f6fb0;color:#fff;border:0;padding:13px 26px;border-radius:6p
 #ok{display:none;margin-top:12px;color:#166534;font-weight:600}
 footer{background:#0f3d5e;color:#cbd5e1;text-align:center;padding:26px;font-size:14px}
 @media(max-width:760px){.sobre,.contato{grid-template-columns:1fr}nav ul{display:none}}
+.rev{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.rev.vis{opacity:1;transform:none}.tilt{transition:transform .2s ease,box-shadow .3s}
+nav{backdrop-filter:blur(8px);background:rgba(255,255,255,.9);transition:box-shadow .3s}
+nav a{position:relative}nav a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:#0f6fb0;transition:width .25s}nav a:hover::after{width:100%}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#0b2a42,#0f6fb0,#0b2a42);background-size:200% 100%;animation:fluxo 12s ease-in-out infinite alternate}
+@keyframes fluxo{to{background-position:100% 0}}
+.hero::before{content:"";position:absolute;inset:-50%;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:46px 46px;transform:perspective(500px) rotateX(58deg);animation:anda 6s linear infinite}
+@keyframes anda{to{background-position:0 46px}}
+.hero>*{position:relative;z-index:1}
+.hero h1,.hero p,.hero .btn{animation:sobe .9s ease both}.hero p{animation-delay:.15s}.hero .btn{animation-delay:.3s}
+@keyframes sobe{from{opacity:0;transform:translateY(24px)}}
+.btn{transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.foto{position:relative;overflow:hidden;background:linear-gradient(135deg,#0b2a42,#0f6fb0);color:#fff;flex-direction:column;gap:6px}
+.foto::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;border:2px dashed rgba(255,255,255,.35);animation:gira 24s linear infinite}
+.foto::after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;border:2px solid rgba(147,197,253,.6);animation:gira 14s linear infinite reverse}
+@keyframes gira{to{transform:rotate(360deg)}}
+.foto b{font-size:64px;position:relative;z-index:1;letter-spacing:-.03em}.foto small{position:relative;z-index:1;letter-spacing:.2em;text-transform:uppercase;font-size:12px;opacity:.85}
+.prod{position:relative}.prod .img{position:relative;overflow:hidden;font-weight:900;font-size:44px;color:rgba(15,61,94,.55);letter-spacing:.06em}
+.prod .img::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);animation:varre 3.6s ease-in-out infinite}
+.prod:nth-child(2) .img::after{animation-delay:.5s}.prod:nth-child(3) .img::after{animation-delay:1s}.prod:nth-child(4) .img::after{animation-delay:1.5s}
+@keyframes varre{60%,100%{left:130%}}
+.nums b{font-variant-numeric:tabular-nums}
+.corre{overflow:hidden;background:#0b2a42;color:#cfe6ff;padding:14px 0;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+.corre div{display:flex;width:max-content;animation:desliza 30s linear infinite}.corre span{padding:0 30px;white-space:nowrap}.corre span::after{content:"";display:inline-block;width:7px;height:7px;background:#4cc3f0;transform:rotate(45deg);margin-left:60px}
+@keyframes desliza{to{transform:translateX(-50%)}}
 </style></head><body>
 <div class="demo-bar"><span>Demonstração de site institucional · conteúdo fictício</span><a href="../index.html#catalogo">← Voltar ao catálogo</a></div>
 <nav><div class="logo">Calçados Modelo</div><ul><li><a href="#sobre">Sobre</a></li><li><a href="#produtos">Produtos</a></li><li><a href="#contato">Contato</a></li></ul></nav>
 <div class="hero"><h1>Calçados com qualidade de indústria para o seu negócio</h1><p>Produção própria, entrega no prazo e atendimento direto para lojistas e revendedores.</p><a class="btn" href="#contato">Solicitar catálogo</a></div>
-<section id="sobre"><div class="sobre"><div><h2>Quem somos</h2><p class="sub">Mais de 15 anos fazendo calçado.</p><p>Somos uma fábrica familiar que cresceu atendendo lojistas de todo o país. Cuidamos de cada etapa, do corte à expedição, para entregar par após par com o mesmo padrão.</p>
-<div class="nums"><div><b>15+</b>anos de mercado</div><div><b>5 mil</b>pares por mês</div><div><b>300</b>lojas atendidas</div></div></div><div class="foto"></div></div></section>
-<section id="produtos" class="cinza"><h2>Linhas de produtos</h2><p class="sub">Modelos fictícios para a demonstração.</p>
+<section id="sobre"><div class="sobre"><div><h2 class="rev">Quem somos</h2><p class="sub">Mais de 15 anos fazendo calçado.</p><p>Somos uma fábrica familiar que cresceu atendendo lojistas de todo o país. Cuidamos de cada etapa, do corte à expedição, para entregar par após par com o mesmo padrão.</p>
+<div class="nums"><div><b class="conta">15+</b>anos de mercado</div><div><b class="conta">5 mil</b>pares por mês</div><div><b class="conta">300</b>lojas atendidas</div></div></div><div class="foto"><b>15+</b><small>anos fazendo calçado</small></div></div></section>
+<div class="corre"><div><span>Produção própria</span><span>Entrega no prazo</span><span>Atendimento direto</span><span>Padrão em cada par</span><span>Produção própria</span><span>Entrega no prazo</span><span>Atendimento direto</span><span>Padrão em cada par</span></div></div>
+<section id="produtos" class="cinza"><h2 class="rev">Linhas de produtos</h2><p class="sub">Modelos fictícios para a demonstração.</p>
 <div class="grid">
-<div class="prod"><div class="img" style="background:#e0f2fe"></div><div><h3>Linha Esportiva</h3><p>Leves e confortáveis, para o dia a dia.</p></div></div>
-<div class="prod"><div class="img" style="background:#fce7f3"></div><div><h3>Linha Feminina</h3><p>Cores da estação e sola macia.</p></div></div>
-<div class="prod"><div class="img" style="background:#dcfce7"></div><div><h3>Linha Trabalho</h3><p>Resistentes e antiderrapantes.</p></div></div>
-<div class="prod"><div class="img" style="background:#fef3c7"></div><div><h3>Linha Infantil</h3><p>Fáceis de calçar e de lavar.</p></div></div>
+<div class="prod rev tilt"><div class="img" style="background:#e0f2fe">01</div><div><h3>Linha Esportiva</h3><p>Leves e confortáveis, para o dia a dia.</p></div></div>
+<div class="prod rev tilt"><div class="img" style="background:#fce7f3">02</div><div><h3>Linha Feminina</h3><p>Cores da estação e sola macia.</p></div></div>
+<div class="prod rev tilt"><div class="img" style="background:#dcfce7">03</div><div><h3>Linha Trabalho</h3><p>Resistentes e antiderrapantes.</p></div></div>
+<div class="prod rev tilt"><div class="img" style="background:#fef3c7">04</div><div><h3>Linha Infantil</h3><p>Fáceis de calçar e de lavar.</p></div></div>
 </div></section>
-<section id="contato"><div class="contato"><div><h2>Fale com a gente</h2><p class="sub">Respondemos em até 1 dia útil.</p><p>Rua Exemplo, 100 · Nova Serrana, MG<br>(37) 0000-0000<br>contato@exemplo.com</p></div>
+<section id="contato"><div class="contato"><div><h2 class="rev">Fale com a gente</h2><p class="sub">Respondemos em até 1 dia útil.</p><p>Rua Exemplo, 100 · Nova Serrana, MG<br>(37) 0000-0000<br>contato@exemplo.com</p></div>
 <form id="f"><input required placeholder="Nome da loja"><input required type="email" placeholder="E-mail"><textarea rows="4" placeholder="Mensagem"></textarea><button>Enviar mensagem</button><div id="ok">Mensagem recebida! (demonstração: nada foi enviado)</div></form></div></section>
 <footer>© Calçados Modelo · todos os direitos reservados</footer>
 <script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block'})</script>
+<script src="efeitos.js?v=1"></script>
+<script>addEventListener("scroll",function(){document.querySelector("nav").style.boxShadow=scrollY>10?"0 8px 24px rgba(15,61,94,.15)":"none"})</script>
 </body></html>
