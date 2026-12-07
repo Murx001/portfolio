@@ -2,6 +2,18 @@
    "demo" (opcional): link de uma demo ao vivo, se existir. */
 const PROJETOS = [
   {
+    titulo: "Etiqueta de Envio + Checklist em Uma Só",
+    resumo: "Junta as duas páginas que o marketplace gera em uma única etiqueta 100x150 mm para a impressora térmica.",
+    descricao: "Programa que roda no navegador e transforma a etiqueta de envio e a lista de empacotamento em uma etiqueta só, pronta para impressora térmica (ZPL). A etiqueta original é copiada sem redimensionar, para o leitor de código de barras continuar lendo, e só o essencial da checklist (produto, variação, quantidade e SKU) vira um canhoto no topo. Pedidos com 3 ou mais itens mantêm as etiquetas originais. Também reduz o calor na cabeça da impressora. Na demonstração você monta até 10 pedidos fictícios e vê o antes e o depois.",
+    tags: ["JavaScript", "ZPL", "Impressão térmica", "Sem servidor", "Marketplaces"],
+    capa: "assets/etiqueta-antes-depois.jpg",
+    telas: [
+      { img: "assets/etiqueta-antes-depois.jpg", legenda: "Antes e depois: duas folhas viram uma etiqueta com canhoto" },
+      { img: "assets/etiqueta-todas.jpg", legenda: "Até 10 pedidos de teste: etiqueta única ou kit com originais" }
+    ],
+    demo: "demos/etiqueta-shopee.html"
+  },
+  {
     titulo: "Central de Marketplaces (APIs + MCP)",
     resumo: "Um painel único que reúne vendas, pedidos, estoque e anúncios de várias plataformas, no computador e no celular.",
     descricao: "O ponto forte deste projeto é a conexão entre plataformas. Cada marketplace é lido pela sua API, e um servidor MCP centraliza a comunicação para que os dados cheguem juntos em um só site. Ali dá para ver o faturamento do dia, pedidos, ticket médio, o retorno dos anúncios, produtos atrasados, estoque, conferência de envio e notas fiscais, filtrando por loja e por canal de venda. Funciona no computador e no celular. A demonstração é interativa e usa dados fictícios: clique nas lojas e nos canais para ver os números mudarem.",

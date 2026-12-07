@@ -6,6 +6,18 @@ const WHATSAPP = "5537999139231"; // só números, com 55 e DDD
 
 const CATALOGO = [
   {
+    id: "etiqueta-uma-pagina",
+    categoria: "automacao",
+    titulo: "Etiqueta de envio + checklist em uma só",
+    descricao: "Junta etiqueta e lista de empacotamento em uma única etiqueta térmica 100x150 mm. Menos papel, menos tempo no empacotamento.",
+    inclui: ["Roda no navegador", "Saída em ZPL", "Impressão direta", "Kits mantêm originais"],
+    preco: "Sob consulta",
+    prazo: "7 a 15 dias",
+    demo: "demos/etiqueta-shopee.html",
+    cor: "#22c55e",
+    mini: "assets/mini-etiqueta.jpg"
+  },
+  {
     id: "painel-marketplaces",
     categoria: "sistema",
     titulo: "Painel de vendas multiplataforma",
