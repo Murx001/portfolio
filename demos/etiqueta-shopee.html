@@ -51,36 +51,13 @@ select:focus,input:focus{outline:none;border-color:var(--d)}
 .folhas{display:flex;gap:12px;flex-wrap:wrap}
 .seta{align-self:center;font-size:34px;color:var(--d);font-family:Consolas,monospace;animation:pulsa 1.6s ease-in-out infinite}
 @keyframes pulsa{50%{transform:translateX(8px);opacity:.6}}
-/* etiqueta de papel */
-.etq{width:230px;aspect-ratio:100/150;background:#fff;color:#000;padding:8px;font-family:Arial,Helvetica,sans-serif;font-size:7.5px;display:flex;flex-direction:column;box-shadow:0 14px 40px rgba(0,0,0,.6);position:relative;overflow:hidden;animation:imprime .7s cubic-bezier(.2,.8,.2,1) both}
+/* etiquetas */
 @keyframes imprime{from{opacity:0;transform:translateY(-30px) scale(.97);clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
-.etq.g{width:300px;font-size:9.5px;padding:10px}
-.etq .cab{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #000;padding-bottom:4px;font-weight:700}
-.etq .cab span:last-child{border:1.5px solid #000;padding:1px 6px;font-size:1.6em}
-.etq .barras{height:34px;margin:6px 0 2px;display:flex;align-items:stretch}
-.etq .barras i{display:block;background:#000}
-.etq .cod{text-align:center;letter-spacing:.18em;font-size:1.05em;margin-bottom:4px}
-.etq .rota{display:flex;gap:6px;margin:4px 0;align-items:center}
-.etq .rota b{border:2px solid #000;padding:2px 8px;font-size:2.2em;line-height:1}
-.etq .qr{width:46px;height:46px;flex:none;display:grid;grid-template-columns:repeat(11,1fr);gap:0}
-.etq .qr i{background:#000}.etq .qr i.w{background:#fff}
-.etq .bloco{border-top:1px solid #000;padding:3px 0;line-height:1.3}
-.etq .bloco b{display:block;font-size:.9em;text-transform:uppercase;letter-spacing:.08em}
-.etq .espaco{flex:1}
-.canhoto{border:1.5px solid #000;padding:5px 6px;margin-bottom:5px;background:#fff;animation:entra .5s .2s both}
-.canhoto .n{font-weight:700;margin-top:3px}
-.canhoto .n:first-child{margin-top:0}
-.canhoto .it{display:flex;gap:5px;align-items:baseline;line-height:1.35}
-.canhoto .it b{font-size:1.2em}
-.canhoto .it span:last-child{margin-left:auto;font-family:Consolas,monospace}
-.etq .marca{position:absolute;bottom:6px;right:6px;background:#000;color:#fff;font-size:7px;padding:2px 6px;letter-spacing:.1em}
-.chk h4{font-size:1.25em;margin-bottom:4px}
-.chk table{width:100%;border-collapse:collapse;font-size:.95em}
-.chk th,.chk td{border:1px solid #000;padding:2px 3px;text-align:left}
-.chk th{background:#eee}
+.folha{margin:0;text-align:center;font-size:11px;color:var(--s);letter-spacing:.08em;text-transform:uppercase;font-family:Consolas,monospace}
+.folha canvas{margin-bottom:6px}
 .todas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:6px}
-.todas .etq{width:100%;font-size:5px;cursor:pointer;animation-duration:.5s}
-.todas .etq:hover{outline:2px solid var(--d)}
+.todas .cv{width:100%;cursor:pointer;animation-duration:.5s}
+.todas .cv:hover{outline:2px solid var(--d)}
 .nota{color:var(--s);font-size:13px;margin-top:22px;max-width:780px}
 .nota b{color:var(--t)}
 @media(max-width:1000px){.grade{grid-template-columns:1fr}.cmp{grid-template-columns:1fr}.seta{transform:rotate(90deg);justify-self:center}}
@@ -103,7 +80,7 @@ select:focus,input:focus{outline:none;border-color:var(--d)}
 .barra{height:4px;background:#17171b;margin-top:10px;display:none}.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--d),var(--d2));transition:width .2s}
 .res{margin-top:22px}
 .cv{width:300px;max-width:100%;height:auto;background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.6);display:block;animation:imprime .7s cubic-bezier(.2,.8,.2,1) both}
-.cv.p{width:200px}
+.cv.p{width:180px}
 .avs{color:#f59e0b;font-size:13px;margin:6px 0}
 .tag.t-sem{color:var(--s);border-color:var(--s)}
 @media(max-width:1000px){.real-top{grid-template-columns:1fr}}
@@ -137,7 +114,7 @@ select:focus,input:focus{outline:none;border-color:var(--d)}
   <div>
    <div class="abas"><button class="aba on" data-v="cmp">Antes e depois</button><button class="aba" data-v="todas">Todas as etiquetas</button><button class="btn f" id="zpl" style="margin-left:auto">Baixar .zpl de teste</button></div>
    <div id="palco"></div>
-   <p class="nota"><b>Como funciona:</b> a etiqueta de envio é copiada sem redimensionar (o leitor de código de barras não lê código reescalado) e só o branco desnecessário é encurtado. A checklist é lida e só o essencial (produto, variação, quantidade e SKU) vira um canhoto no topo. Com 3 ou mais itens, saem as etiquetas originais. Esta demonstração simula o resultado com dados inventados.</p>
+   <p class="nota"><b>Como funciona:</b> a etiqueta de envio é copiada sem redimensionar (o leitor de código de barras não lê código reescalado) e só o branco desnecessário é encurtado. A checklist é lida e só o essencial (produto, variação, quantidade e SKU) vira um canhoto no topo. Com 3 ou mais itens, saem as etiquetas originais. Aqui roda o mesmo programa usado na produção, sobre pedidos com dados inventados.</p>
   </div>
  </div>
  <div id="modo-real" hidden>
@@ -166,17 +143,17 @@ select:focus,input:focus{outline:none;border-color:var(--d)}
   <div class="res" id="res"></div>
  </div>
 </div>
-<script src="etiqueta-core.js?v=1"></script>
+<script src="etiqueta-core.js?v=3"></script>
 <script src="efeitos.js?v=1"></script>
 <script>
 const MAX=10;
 const PRODUTOS=[
- {n:'Tênis Run Leve Masculino',c:'TNS',cores:['Azul','Preto','Cinza'],t:['38','39','40','41','42']},
- {n:'Sandália Conforto Feminina',c:'SDL',cores:['Bege','Rosa','Preto'],t:['34','35','36','37','38']},
- {n:'Chinelo Slide Unissex',c:'CHN',cores:['Branco','Preto','Verde'],t:['35/36','37/38','39/40','41/42']},
- {n:'Bota de Trabalho Segurança',c:'BOT',cores:['Marrom','Preto'],t:['38','40','42','44']},
- {n:'Sapatilha Bella Verniz',c:'SPT',cores:['Vermelho','Preto','Nude'],t:['34','35','36','37']},
- {n:'Tênis Casual Urbano',c:'TCU',cores:['Branco','Preto'],t:['37','38','39','40','41']}
+ {n:'Tênis Run Leve Masculino',d:'Caminhada Academia Confortável',c:'TNS',cores:['Azul','Preto','Cinza'],t:['38','39','40','41','42']},
+ {n:'Sandália Conforto Feminina',d:'Anatômica Trabalho Envio Rápido',c:'SDL',cores:['Bege','Rosa','Preto'],t:['34','35','36','37','38']},
+ {n:'Chinelo Slide Unissex',d:'Macio Antiderrapante Verão',c:'CHN',cores:['Branco','Preto','Verde'],t:['35/36','37/38','39/40','41/42']},
+ {n:'Bota de Trabalho Segurança',d:'Resistente Cano Curto',c:'BOT',cores:['Marrom','Preto'],t:['38','40','42','44']},
+ {n:'Sapatilha Bella Verniz',d:'Bico Fino Leve Dia a Dia',c:'SPT',cores:['Vermelho','Preto','Nude'],t:['34','35','36','37']},
+ {n:'Tênis Casual Urbano',d:'Estilo Moderno Solado Alto',c:'TCU',cores:['Branco','Preto'],t:['37','38','39','40','41']}
 ];
 const NOMES=['Ana Souza','Carlos Lima','Marina Alves','João Pereira','Fernanda Costa','Rafael Gomes','Patrícia Rocha','Lucas Martins'];
 const CIDADES=[['Belo Horizonte','MG','BH1 -2'],['São Paulo','SP','SP4 -1'],['Rio de Janeiro','RJ','RJ2 -2'],['Curitiba','PR','CT1 -3'],['Salvador','BA','SA1 -1'],['Goiânia','GO','GO2 -4']];
@@ -200,70 +177,64 @@ $('add-item').onclick=()=>{
 function aviso(t){$('aviso').textContent=t}
 function criar(itens){
  const r=rnd(seq*7919);const cid=CIDADES[Math.floor(r()*CIDADES.length)];
- const num=seq++;
- return{id:num,itens,dest:NOMES[Math.floor(r()*NOMES.length)],cid,cod:'BR'+String(Math.floor(r()*1e12)).padStart(12,'0')+'X',cep:String(30000+Math.floor(r()*60000))+'-'+String(Math.floor(r()*900)+100),pedido:'2512'+String(Math.floor(r()*1e8)).padStart(8,'0')+'AB'};
+ const id=seq++;
+ return{id,nome:NOMES[Math.floor(r()*NOMES.length)],cidade:cid[0],uf:cid[1],rota:cid[2],
+  codigo:'BR0000'+String(Math.floor(r()*1e9)).padStart(9,'0'),cep:'00000-'+String(Math.floor(r()*900)+100),
+  pedido:'2612TESTE'+String(Math.floor(r()*1e5)).padStart(5,'0'),
+  itens:itens.map(it=>({produto:it.p.n+' '+it.p.d,variacao:it.cor+','+it.tam,qtd:it.q,sku:sku(it.p,it.cor,it.tam)}))};
 }
-function agrupa(p){/* nome do produto aparece uma vez por modelo */const g=[];p.itens.forEach(it=>{let x=g.find(y=>y.p===it.p);if(!x){x={p:it.p,l:[]};g.push(x)}x.l.push(it)});return g}
-function tipo(p){return p.itens.length>=3?'kit':'um'}
-function add(itens){
+async function add(itens){
  if(pedidos.length>=MAX){aviso('Limite de 10 pedidos de teste atingido. Limpe para recomeçar.');return false}
- pedidos.push(criar(itens));sel=pedidos.length-1;desenha();return true}
-$('fin').onclick=()=>{if(!rasc.length){aviso('Adicione ao menos um item.');return}if(add(rasc.slice())){rasc=[];pintaRasc();aviso('')}};
+ const d=criar(itens),vez=rodada;
+ const p={id:d.id,dest:d.nome,r:null};pedidos.push(p);
+ try{p.r=await EtqCore.pedidoTeste(d)}
+ catch(e){console.error(e);pedidos.splice(pedidos.indexOf(p),1);aviso('Não consegui gerar a etiqueta. Recarregue a página.');return false}
+ if(vez!==rodada)return false;
+ sel=pedidos.indexOf(p);desenha();return true}
+$('fin').onclick=async()=>{if(!rasc.length){aviso('Adicione ao menos um item.');return}const it=rasc.slice();rasc=[];pintaRasc();aviso('');if(!await add(it)){rasc=it;pintaRasc()}};
 function itemAleatorio(){const p=PRODUTOS[Math.floor(Math.random()*PRODUTOS.length)];return{p,cor:p.cores[Math.floor(Math.random()*p.cores.length)],tam:p.t[Math.floor(Math.random()*p.t.length)],q:1+Math.floor(Math.random()*3)}}
 function aleatorio(){const n=[1,1,1,2,2,3,4][Math.floor(Math.random()*7)];const it=[];for(let i=0;i<n;i++)it.push(itemAleatorio());return it}
-$('alea').onclick=()=>{if(add(aleatorio()))aviso('')};
-$('dez').onclick=()=>{let c=0;while(pedidos.length<MAX){add(aleatorio());c++}if(!c)aviso('Já são 10 pedidos.');else aviso('')};
-$('limpa').onclick=()=>{pedidos=[];sel=-1;rasc=[];pintaRasc();aviso('');desenha()};
+$('alea').onclick=async()=>{if(await add(aleatorio()))aviso('')};
+let enchendo=false,rodada=0;
+$('dez').onclick=async()=>{if(enchendo)return;if(pedidos.length>=MAX){aviso('Já são 10 pedidos.');return}
+ enchendo=true;aviso('');const vez=rodada;
+ while(vez===rodada&&pedidos.length<MAX){if(!await add(aleatorio()))break;await new Promise(r=>setTimeout(r,60))}
+ enchendo=false};
+$('limpa').onclick=()=>{rodada++;pedidos=[];sel=-1;rasc=[];pintaRasc();aviso('');desenha()};
 document.querySelectorAll('.aba').forEach(b=>b.onclick=()=>{visao=b.dataset.v;document.querySelectorAll('.aba').forEach(x=>x.classList.toggle('on',x===b));palco()});
-/* ---- desenho das etiquetas ---- */
-function barras(txt){const r=rnd([...txt].reduce((a,c)=>a*31+c.charCodeAt(0),7));let h='';for(let i=0;i<46;i++){const w=1+Math.floor(r()*3);h+=`<i style="width:${w}px;margin-right:${1+Math.floor(r()*2)}px"></i>`}return `<div class="barras">${h}</div>`}
-function qr(txt){const r=rnd([...txt].reduce((a,c)=>a*17+c.charCodeAt(0),3));let h='';for(let y=0;y<11;y++)for(let x=0;x<11;x++){const canto=(x<3&&y<3)||(x>7&&y<3)||(x<3&&y>7);h+=`<i class="${canto?'':(r()>.5?'w':'')}"></i>`}return `<div class="qr">${h}</div>`}
-function envio(p,comprimida){
- return `<div class="cab"><span>LOGÍSTICA MODELO</span><span>${p.cid[2].split(' ')[0]}</span></div>
- ${barras(p.cod)}<div class="cod">${p.cod}</div>
- <div class="rota"><b>${p.cid[2]}</b>${qr(p.pedido)}<div style="line-height:1.3">Pedido<br><b style="border:0;font-size:1em;padding:0">${p.pedido.slice(0,12)}</b></div></div>
- <div class="bloco"><b>Destinatário</b>${p.dest}<br>Rua das Flores, ${100+p.id%800}<br>${p.cid[0]} - ${p.cid[1]} · CEP ${p.cep}</div>
- <div class="bloco"><b>Remetente</b>Loja Modelo Calçados<br>Rua Exemplo, 100 · Nova Serrana - MG</div>
- ${comprimida?'':'<div class="espaco"></div><div class="bloco" style="color:#666">Espaço em branco da etiqueta original</div>'}`}
-function canhoto(p){
- return `<div class="canhoto">${agrupa(p).map(g=>`<div class="n">${g.p.n}</div>${g.l.map(it=>`<div class="it"><span>${it.cor} ${it.tam}</span><span>x</span><b>${it.q}</b><span>${sku(it.p,it.cor,it.tam)}</span></div>`).join('')}`).join('')}</div>`}
-function checklist(p){
- return `<div class="chk"><h4>Checklist de carregamento</h4><div style="margin-bottom:4px">ID Pedido: ${p.pedido}</div>
- <table><tr><th>Produto</th><th>Variação</th><th>Qtd</th><th>SKU</th></tr>${p.itens.map(it=>`<tr><td>${it.p.n}</td><td>${it.cor} ${it.tam}</td><td>${it.q}</td><td>${sku(it.p,it.cor,it.tam)}</td></tr>`).join('')}</table></div>`}
-const E=(cls,html,m)=>`<div class="etq ${cls||''}">${m?`<span class="marca">${m}</span>`:''}${html}</div>`;
-function antes(p,g){return E(g,envio(p,false),'ORIGINAL 1/2')+E(g,checklist(p),'ORIGINAL 2/2')}
-function depois(p,g){return tipo(p)==='um'?E(g,canhoto(p)+envio(p,true),'1 ETIQUETA'):E(g,envio(p,false),'KIT 1/2')+E(g,checklist(p),'KIT 2/2')}
+/* ---- prévias (imagens que saem do programa) ---- */
+const prontos=()=>pedidos.filter(p=>p.r);
+function tela(I,cls){const c=EtqCore.paraCanvas(I);c.className='cv'+(cls?' '+cls:'');return c}
+function folhaFig(I,rot,cls){const f=document.createElement('figure');f.className='folha';f.append(tela(I,cls),rot);return f}
+function colunas(el,r){
+ const n=x=>x+(x>1?' folhas':' folha');
+ el.innerHTML='<div class="cmp"><div class="col"><h3>Antes · <b>'+n(r.orig.length)+'</b></h3><div class="folhas" data-c="a"></div></div><div class="seta">&gt;&gt;</div><div class="col"><h3>Depois · <b>'+n(r.final.length)+(r.tipo==='kit'?' (kit mantém originais)':'')+'</b></h3><div class="folhas" data-c="d"></div></div></div>'+r.aviso.map(a=>'<div class="avs">'+a.replace(/[<>&]/g,'')+'</div>').join('');
+ r.orig.forEach((I,i)=>el.querySelector('[data-c=a]').appendChild(folhaFig(I,'Original '+(i+1)+'/'+r.orig.length,'p')));
+ r.final.forEach((I,i)=>el.querySelector('[data-c=d]').appendChild(folhaFig(I,r.tipo==='kit'?'Kit '+(i+1)+'/'+r.final.length:'Etiqueta pronta')));
+}
+function escolhe(i){sel=i;visao='cmp';document.querySelectorAll('.aba').forEach(x=>x.classList.toggle('on',x.dataset.v==='cmp'));desenha()}
 function palco(){
- const el=$('palco');
- if(!pedidos.length){el.innerHTML='<div class="vazio">Gere um pedido ou clique em "Preencher até 10" para ver o resultado.</div>';return}
- if(visao==='todas'){el.innerHTML='<div class="todas">'+pedidos.map((p,i)=>`<div data-i="${i}">${depois(p,'')}</div>`).join('')+'</div>';
-  el.querySelectorAll('[data-i]').forEach(d=>d.onclick=()=>{sel=+d.dataset.i;visao='cmp';document.querySelectorAll('.aba').forEach(x=>x.classList.toggle('on',x.dataset.v==='cmp'));desenha()});return}
- const p=pedidos[sel]||pedidos[0];
- el.innerHTML=`<div class="cmp"><div class="col"><h3>Antes · <b>2 folhas</b></h3><div class="folhas">${antes(p,'g')}</div></div><div class="seta">&gt;&gt;</div>
- <div class="col"><h3>Depois · <b>${tipo(p)==='um'?'1 folha':'2 folhas (kit mantém originais)'}</b></h3><div class="folhas">${depois(p,'g')}</div></div></div>`;
+ const el=$('palco'),L=prontos();
+ if(!L.length){el.innerHTML='<div class="vazio">Gere um pedido ou clique em "Preencher até 10" para ver o resultado.</div>';return}
+ if(visao==='todas'){el.innerHTML='<div class="todas"></div>';
+  L.forEach(p=>p.r.final.forEach(I=>{const c=tela(I);c.onclick=()=>escolhe(pedidos.indexOf(p));el.firstChild.appendChild(c)}));return}
+ colunas(el,(pedidos[sel]&&pedidos[sel].r?pedidos[sel]:L[0]).r);
 }
 function lista(){
- $('lista').innerHTML=pedidos.map((p,i)=>`<div class="ped ${i===sel?'on':''}" data-i="${i}"><div><b>Pedido #${p.id}</b><small>${p.itens.length} ${p.itens.length>1?'itens':'item'} · ${p.dest}</small></div><span class="tag ${tipo(p)==='um'?'t-um':'t-kit'}">${tipo(p)==='um'?'Etiqueta única':'Kit'}</span></div>`).join('')||'<div style="color:var(--s);font-size:13px">Nenhum pedido ainda.</div>';
- $('lista').querySelectorAll('.ped').forEach(d=>d.onclick=()=>{sel=+d.dataset.i;visao='cmp';document.querySelectorAll('.aba').forEach(x=>x.classList.toggle('on',x.dataset.v==='cmp'));desenha()});
+ $('lista').innerHTML=prontos().map((p,i)=>{const [c,n]=tagReal(p.r);return `<div class="ped ${i===sel?'on':''}" data-i="${i}"><div><b>Pedido #${p.id}</b><small>${p.r.itens} ${p.r.itens>1?'itens':'item'} · ${p.dest}</small></div><span class="tag ${c}">${n}</span></div>`}).join('')||'<div style="color:var(--s);font-size:13px">Nenhum pedido ainda.</div>';
+ $('lista').querySelectorAll('.ped').forEach(d=>d.onclick=()=>escolhe(+d.dataset.i));
 }
 function conta(id,v){const e=$(id);const a=parseInt(e.textContent)||0;const t0=performance.now();(function q(t){const p=Math.min(1,(t-t0)/500);e.textContent=Math.round(a+(v-a)*p)+(id==='s-eco'?'%':'');if(p<1)requestAnimationFrame(q)})(t0)}
 function desenha(){
- const n=pedidos.length;const antesN=n*2,depoisN=pedidos.reduce((a,p)=>a+(tipo(p)==='um'?1:2),0);
+ const L=prontos(),n=L.length,antesN=L.reduce((a,p)=>a+p.r.orig.length,0),depoisN=L.reduce((a,p)=>a+p.r.final.length,0);
  $('cont').textContent=n+'/'+MAX;
  conta('s-ped',n);conta('s-antes',antesN);conta('s-depois',depoisN);conta('s-eco',antesN?Math.round((1-depoisN/antesN)*100):0);
  lista();palco();
 }
-/* ---- ZPL de teste (texto simples, ilustrativo) ---- */
-$('zpl').onclick=()=>{
- if(!pedidos.length){aviso('Gere ao menos um pedido para baixar.');return}
- let z='';
- pedidos.forEach(p=>{
-  let y=30;z+='^XA^PW812^LL1200\n';
-  if(tipo(p)==='um'){agrupa(p).forEach(g=>{z+=`^FO30,${y}^A0N,30,30^FD${g.p.n}^FS\n`;y+=36;g.l.forEach(it=>{z+=`^FO30,${y}^A0N,26,26^FD${it.cor} ${it.tam}  x  ${it.q}   ${sku(it.p,it.cor,it.tam)}^FS\n`;y+=30})});y+=20}
-  z+=`^FO30,${y}^GB750,3,3^FS\n^FO30,${y+20}^A0N,34,34^FDLOGISTICA MODELO^FS\n^FO30,${y+70}^BY3^BCN,120,Y,N^FD${p.cod}^FS\n^FO30,${y+240}^A0N,70,70^FD${p.cid[2]}^FS\n^FO30,${y+330}^A0N,30,30^FD${p.dest}^FS\n^FO30,${y+370}^A0N,28,28^FD${p.cid[0]} - ${p.cid[1]}  CEP ${p.cep}^FS\n`;
-  z+='^PQ1,0,0,N^XZ\n';
- });
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([z],{type:'text/plain'}));a.download='etiquetas-teste.zpl';a.click();
+function baixar(z,nome){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([z],{type:'text/plain'}));a.download=nome;a.click()}
+$('zpl').onclick=async()=>{
+ if(!prontos().length){aviso('Gere ao menos um pedido para baixar.');return}
+ baixar(await EtqCore.paraZpl(prontos().map(p=>p.r)),'etiquetas-teste.zpl');
 };
 /* ---- modo: usar minha etiqueta ---- */
 document.querySelectorAll('.modo').forEach(b=>b.onclick=()=>{
@@ -274,7 +245,7 @@ document.querySelectorAll('.modo').forEach(b=>b.onclick=()=>{
 let real={res:[],sel:0};
 const pausa=()=>new Promise(r=>setTimeout(r,0));
 function statsReal(){
- const n=real.res.length,a=real.res.reduce((s,r)=>s+r.antes,0),d=real.res.reduce((s,r)=>s+r.final.length,0);
+ const n=real.res.length,a=real.res.reduce((s,r)=>s+r.orig.length,0),d=real.res.reduce((s,r)=>s+r.final.length,0);
  conta('s-ped',n);conta('s-antes',a);conta('s-depois',d);conta('s-eco',a?Math.round((1-d/a)*100):0);$('real-cont').textContent=n+'/'+MAX;
 }
 function stat(msg,cls){$('status').textContent=msg;$('status').className='status '+(cls||'')}
@@ -282,21 +253,17 @@ async function processa(file){
  if(!file)return;real={res:[],sel:0};$('res').innerHTML='';$('real-zpl').disabled=true;$('barra').style.display='block';$('barra').firstChild.style.width='5%';
  stat('Lendo o arquivo...');
  try{
-  const txt=await EtqCore.lerArquivo(file);await pausa();
-  const imgs=await EtqCore.imagensDoZpl(txt);
-  if(!imgs.length){stat('Não encontrei etiquetas neste arquivo. Baixe o documento em formato ZPL (térmica).','erro');$('barra').style.display='none';return}
-  const {pedidos,avisos}=EtqCore.montarTudo(imgs);
+  const {imagens,pedidos}=await EtqCore.lerPedidos(file);await pausa();
+  if(!imagens){stat('Não encontrei etiquetas neste arquivo. Baixe o documento em formato ZPL (térmica).','erro');$('barra').style.display='none';return}
   if(!pedidos.length){stat('Não encontrei etiquetas de envio. Confira se baixou a "Etiqueta de Envio e Lista de Empacotamento".','erro');$('barra').style.display='none';return}
   const lista=pedidos.slice(0,MAX);
   for(let i=0;i<lista.length;i++){
    stat('Convertendo pedido '+(i+1)+' de '+lista.length+'...');$('barra').firstChild.style.width=(10+90*(i+1)/lista.length)+'%';await pausa();
-   const m=EtqCore.montarPedido(lista[i]);
-   real.res.push({n:lista[i].n,antes:1+lista[i].checklists.length,orig:[lista[i].etiqueta].concat(lista[i].checklists),final:m.etiquetas,tipo:m.tipo,itens:m.itens,aviso:m.aviso,claras:m.claras});
+   real.res.push(EtqCore.montar(lista[i]));
   }
   $('barra').style.display='none';
   let msg=pedidos.length+' pedido'+(pedidos.length>1?'s':'')+' encontrado'+(pedidos.length>1?'s':'')+'.';
   if(pedidos.length>MAX)msg+=' A demonstração converte os '+MAX+' primeiros.';
-  avisos.forEach(a=>msg+=' '+a);
   stat(msg,'ok');$('real-zpl').disabled=false;desenhaReal();statsReal();
  }catch(e){console.error(e);stat('Não consegui ler este arquivo. Use o .zip ou .txt baixado direto do marketplace.','erro');$('barra').style.display='none'}
 }
@@ -306,10 +273,7 @@ function desenhaReal(){
  el.innerHTML='<div class="grade" style="grid-template-columns:300px 1fr"><div class="painel"><h2>Pedidos lidos</h2><div class="lista" id="lista-real"></div></div><div id="prev-real"></div></div>';
  $('lista-real').innerHTML=real.res.map((r,i)=>{const [c,n]=tagReal(r);return '<div class="ped '+(i===real.sel?'on':'')+'" data-i="'+i+'"><div><b>Pedido '+r.n+'</b><small>'+r.itens+' '+(r.itens===1?'item':'itens')+'</small></div><span class="tag '+c+'">'+n+'</span></div>'}).join('');
  $('lista-real').querySelectorAll('.ped').forEach(d=>d.onclick=()=>{real.sel=+d.dataset.i;desenhaReal()});
- const r=real.res[real.sel],prev=$('prev-real');
- prev.innerHTML='<div class="cmp"><div class="col"><h3>Antes · <b>'+r.antes+' folhas</b></h3><div class="folhas" id="cv-antes"></div></div><div class="seta">&gt;&gt;</div><div class="col"><h3>Depois · <b>'+r.final.length+(r.final.length>1?' folhas':' folha')+'</b></h3><div class="folhas" id="cv-depois"></div></div></div>'+r.aviso.map(a=>'<div class="avs">'+a+'</div>').join('')+(r.claras?'<div class="avs" style="color:var(--s)">Áreas pretas de rota clareadas ('+r.claras+') para esquentar menos a cabeça da impressora.</div>':'');
- r.orig.forEach(I=>{const c=EtqCore.paraCanvas(I,document.createElement('canvas'));c.className='cv p';$('cv-antes').appendChild(c)});
- r.final.forEach(I=>{const c=EtqCore.paraCanvas(I,document.createElement('canvas'));c.className='cv';$('cv-depois').appendChild(c)});
+ colunas($('prev-real'),real.res[real.sel]);
 }
 const drop=$('drop'),arq=$('arq');
 arq.onchange=()=>processa(arq.files[0]);
@@ -317,10 +281,7 @@ arq.onchange=()=>processa(arq.files[0]);
 ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('sobre')}));
 drop.addEventListener('drop',e=>processa(e.dataTransfer.files[0]));
 $('real-limpa').onclick=()=>{real={res:[],sel:0};$('res').innerHTML='';$('real-zpl').disabled=true;stat('');arq.value='';statsReal()};
-$('real-zpl').onclick=async()=>{
- let z='';for(const r of real.res)for(const I of r.final)z+=await EtqCore.paraZplZ64(I);
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([z],{type:'text/plain'}));a.download='etiquetas-convertidas.zpl';a.click();
-};
+$('real-zpl').onclick=async()=>baixar(await EtqCore.paraZpl(real.res),'etiquetas-convertidas.zpl');
 popula();pintaRasc();desenha();
 </script>
 </body></html>
