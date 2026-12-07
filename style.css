@@ -147,3 +147,15 @@ main,footer,.topo{position:relative;z-index:1}.topo{position:sticky}
 @keyframes pulsa{70%{filter:drop-shadow(0 0 14px rgba(76,195,240,.55))}}
 @media(prefers-reduced-motion:reduce){.revela{opacity:1;transform:none}.faixa-trilho{animation:none}}
 @media(max-width:760px){.brilho{display:none}.zap-fixo{right:12px;bottom:12px}}
+
+/* v3: fundo animado e capas passando */
+#fundo{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.85}
+.capas{overflow:hidden;margin:34px 0 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.capas-trilho{display:flex;gap:18px;width:max-content;animation:corre 46s linear infinite}
+.capas:hover .capas-trilho{animation-play-state:paused}
+.capas a{display:block;width:230px;aspect-ratio:3/4;border:1px solid var(--borda);overflow:hidden;flex:none;position:relative;transition:transform .3s,border-color .3s}
+.capas a:hover{transform:translateY(-8px) scale(1.03);border-color:var(--destaque)}
+.capas img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:760px){.capas a{width:160px}}
+@media(prefers-reduced-motion:reduce){#fundo{display:none}.capas-trilho{animation:none}}
+.topo{z-index:30}
