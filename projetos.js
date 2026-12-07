@@ -2,6 +2,19 @@
    "demo" (opcional): link de uma demo ao vivo, se existir. */
 const PROJETOS = [
   {
+    titulo: "Central de Marketplaces (APIs + MCP)",
+    resumo: "Um painel único que reúne vendas, pedidos, estoque e anúncios de várias plataformas, no computador e no celular.",
+    descricao: "O ponto forte deste projeto é a conexão entre plataformas. Cada marketplace é lido pela sua API, e um servidor MCP centraliza a comunicação para que os dados cheguem juntos em um só site. Ali dá para ver o faturamento do dia, pedidos, ticket médio, o retorno dos anúncios, produtos atrasados, estoque, conferência de envio e notas fiscais, filtrando por loja e por canal de venda. Funciona no computador e no celular. A demonstração é interativa e usa dados fictícios: clique nas lojas e nos canais para ver os números mudarem.",
+    tags: ["APIs", "Servidor MCP", "Multiplataforma", "Celular e PC", "Dashboard"],
+    capa: "assets/painel-vendas.jpg",
+    telas: [
+      { img: "assets/painel-vendas.jpg", legenda: "Vendas: faturamento, pedidos, ticket médio e retorno dos anúncios" },
+      { img: "assets/painel-canal.jpg", legenda: "Filtro por canal de venda: os números mudam na hora" },
+      { img: "assets/painel-celular.jpg", legenda: "No celular: o mesmo painel, com menu na parte de baixo" }
+    ],
+    demo: "demos/painel-marketplaces.html"
+  },
+  {
     titulo: "Controle de Produção",
     resumo: "Estoque por modelo e numeração, leitura de código de barras, fichas de produção e relatórios.",
     descricao: "Sistema usado na rotina de um ambiente de produção: dá entrada e saída de pares pelo leitor, mostra o saldo por tamanho com metas, acompanha o andamento de cada ficha e permite desfazer lançamentos sem bagunçar o estoque. A demonstração usa dados de exemplo.",

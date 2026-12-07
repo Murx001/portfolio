@@ -6,6 +6,18 @@ const WHATSAPP = "5537999139231"; // só números, com 55 e DDD
 
 const CATALOGO = [
   {
+    id: "painel-marketplaces",
+    categoria: "sistema",
+    titulo: "Painel de vendas multiplataforma",
+    descricao: "Reúne os dados das suas lojas e marketplaces em um só site, no computador e no celular: faturamento, pedidos, anúncios, estoque e atrasos.",
+    inclui: ["Integração por API", "Servidor MCP", "Filtro por loja e canal", "Funciona no celular"],
+    preco: "Sob consulta",
+    prazo: "15 a 30 dias",
+    demo: "demos/painel-marketplaces.html",
+    cor: "#6366f1",
+    icone: "📊"
+  },
+  {
     id: "landing-lanchonete",
     categoria: "landing",
     titulo: "Landing page para delivery",
@@ -45,6 +57,7 @@ const CATALOGO = [
 
 const CATEGORIAS = [
   { id: "todos", nome: "Todos" },
+  { id: "sistema", nome: "Sistemas" },
   { id: "site", nome: "Sites" },
   { id: "landing", nome: "Landing pages" },
   { id: "automacao", nome: "Automações" }
