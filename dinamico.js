@@ -1,5 +1,5 @@
 (function () {
-  var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduz = false;
   // barra de progresso
   var barra = document.createElement("div"); barra.className = "progresso"; document.body.appendChild(barra);
   addEventListener("scroll", function () {
@@ -53,7 +53,7 @@
 
 /* fundo: rede de nós conectados */
 (function () {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  
   var c = document.createElement("canvas"); c.id = "fundo"; document.body.insertBefore(c, document.body.firstChild);
   var x = c.getContext("2d"), W, H, N = [], mouse = { x: -999, y: -999 };
   function tam() {
