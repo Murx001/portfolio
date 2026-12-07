@@ -30,8 +30,8 @@
     CATALOGO.filter(function (i) { return atual === "todos" || i.categoria === atual; }).forEach(function (i) {
       const card = el("article", "oferta");
       card.style.setProperty("--cor", i.cor);
-      const topo = el("div", "oferta-topo");
-      topo.appendChild(el("span", "oferta-icone", i.icone));
+      const topo = el("div", "oferta-img");
+      const im = el("img"); im.src = i.mini; im.alt = i.titulo; im.loading = "lazy"; topo.appendChild(im);
       const rotulo = (CATEGORIAS.find(function (c) { return c.id === i.categoria; }) || {}).nome || "";
       topo.appendChild(el("span", "oferta-cat", rotulo));
       card.appendChild(topo);

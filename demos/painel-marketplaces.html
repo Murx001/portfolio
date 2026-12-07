@@ -79,7 +79,7 @@ td{padding:12px 8px;border-bottom:1px solid var(--bd)}
 <script>
 const LOJAS=[['T','Todas'],['Au','Aurora'],['Br','Brisa'],['Co','Cometa'],['De','Delta'],['Ec','Eclipse'],['Fa','Faísca']];
 const CANAIS=[['todos','Todos','#8d9bb8'],['shopee','Shopee','#38bdf8'],['ml','Mercado Livre','#f59e0b'],['shein','Shein','#f472b6'],['tray','Tray','#22c55e']];
-const MENU=[['SHOPEE'],['resumo','Resumo do dia','▤'],['atrasados','Produtos atrasados','◔'],['vendas','Vendas','↗'],['estoque','Estoque','▣'],['EXPEDIÇÃO'],['checkout','Checkout','✓'],['FISCAL'],['xml','XMLs fiscais','▤']];
+const MENU=[['SHOPEE'],['resumo','Resumo do dia','▤'],['atrasados','Produtos atrasados','◔'],['vendas','Vendas','↗'],['estoque','Estoque','▣'],['EXPEDIÇÃO'],['checkout','Checkout','OK'],['FISCAL'],['xml','XMLs fiscais','▤']];
 let loja=0,canal='todos',aba='vendas';
 // dados fictícios determinísticos
 function rnd(s){let x=Math.sin(s*9301+49297)*233280;return x-Math.floor(x)}
@@ -134,7 +134,7 @@ function vCheckout(){return tabela(['Pedido','Canal','Itens','Situação'],[...A
 function vXml(){return tabela(['Nota','Emissão','Valor','Situação'],[...Array(6)].map((_,i)=>['NF '+(9120+i),'0'+(1+i)+'/12',R2(89+i*47.5),'<span class="tag t-ok">Autorizada</span>']))}
 const VISTAS={vendas:vVendas,estoque:vEstoque,atrasados:vAtrasados,resumo:vResumo,checkout:vCheckout,xml:vXml};
 function desenha(){
-  document.getElementById('lojas').innerHTML=LOJAS.map((l,i)=>`<button class="loja ${i===loja?'on':''}" data-i="${i}"><div class="av">${i===0?'★':l[0]}</div>${l[1]}</button>`).join('');
+  document.getElementById('lojas').innerHTML=LOJAS.map((l,i)=>`<button class="loja ${i===loja?'on':''}" data-i="${i}"><div class="av">${i===0?'M':l[0]}</div>${l[1]}</button>`).join('');
   document.getElementById('canais').innerHTML=CANAIS.map(c=>{const n=Math.round((c[0]==='todos'?1:PESO[c[0]])*dados().tot.ped*.99);return `<button class="canal ${c[0]===canal?'on':''}" data-c="${c[0]}"><span class="d" style="background:${c[2]}"></span>${c[1]} <small>${n.toLocaleString('pt-BR')} ped.</small></button>`}).join('');
   document.getElementById('menu').innerHTML=MENU.map(m=>m.length===1?`<small>${m[0]}</small>`:`<button class="${m[0]===aba?'on':''}" data-a="${m[0]}"><i>${m[2]}</i>${m[1]}</button>`).join('');
   document.getElementById('vista').innerHTML=VISTAS[aba]();

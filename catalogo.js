@@ -15,7 +15,7 @@ const CATALOGO = [
     prazo: "15 a 30 dias",
     demo: "demos/painel-marketplaces.html",
     cor: "#6366f1",
-    icone: "📊"
+    mini: "assets/mini-painel.jpg"
   },
   {
     id: "landing-lanchonete",
@@ -27,7 +27,7 @@ const CATALOGO = [
     prazo: "3 a 5 dias",
     demo: "demos/landing-lanchonete.html",
     cor: "#e8590c",
-    icone: "🍔"
+    mini: "assets/mini-lanchonete.jpg"
   },
   {
     id: "site-fabrica",
@@ -39,7 +39,7 @@ const CATALOGO = [
     prazo: "7 a 10 dias",
     demo: "demos/site-fabrica.html",
     cor: "#0f6fb0",
-    icone: "🏭"
+    mini: "assets/mini-fabrica.jpg"
   },
   {
     id: "automacao-whatsapp",
@@ -51,7 +51,7 @@ const CATALOGO = [
     prazo: "7 a 14 dias",
     demo: "demos/automacao-whatsapp.html",
     cor: "#00a884",
-    icone: "🤖"
+    mini: "assets/mini-whatsapp.jpg"
   }
 ];
 

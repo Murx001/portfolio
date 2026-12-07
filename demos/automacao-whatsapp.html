@@ -44,9 +44,9 @@ form button{background:#00a884;border:0;color:#fff;width:42px;border-radius:50%;
     <small>Experimente os botões ou digite “cardápio”, “pedido” ou “atendente”.</small>
   </div>
   <div class="fone">
-    <div class="topo"><div class="av">🍔</div><div><b>Burger do Zé</b><span>atendimento automático</span></div></div>
+    <div class="topo"><div class="av">BZ</div><div><b>Burger do Zé</b><span>atendimento automático</span></div></div>
     <div id="msgs"></div><div id="opc"></div>
-    <form id="f"><input id="t" placeholder="Digite uma mensagem" autocomplete="off"><button>➤</button></form>
+    <form id="f"><input id="t" placeholder="Digite uma mensagem" autocomplete="off"><button>Enviar</button></form>
   </div>
 </div>
 <script>
@@ -57,14 +57,14 @@ function botas(txt,botoes){opc.innerHTML='';const d=document.createElement('div'
  setTimeout(()=>{d.remove();add(txt,'bot');mostra(botoes||MENU)},750)}
 function mostra(b){opc.innerHTML='';b.forEach(x=>{const e=document.createElement('button');e.textContent=x;e.onclick=()=>fala(x);opc.appendChild(e)})}
 function fala(x){add(x,'eu');opc.innerHTML='';const k=x.toLowerCase();
- if(k.includes('card'))botas('Nosso cardápio de hoje:\n🍔 Clássico R$ 24\n🥓 Bacon Total R$ 31\n🍟 Combo Família R$ 79\n\nQuer fazer um pedido?',['Quero pedir','Voltar ao menu']);
+ if(k.includes('card'))botas('Nosso cardápio de hoje:\n- Clássico R$ 24\n- Bacon Total R$ 31\n- Combo Família R$ 79\n\nQuer fazer um pedido?',['Quero pedir','Voltar ao menu']);
  else if(k.includes('quero pedir'))botas('Ótimo! Me diga o número do item e a quantidade. Exemplo: "2 do Clássico". (na versão real, o pedido cai direto no seu sistema)',['Voltar ao menu']);
- else if(k.includes('pedido')||k.includes('status'))botas('Encontrei seu último pedido #1042:\n✅ Recebido\n✅ Em preparo\n🛵 Saiu para entrega às 20:12\nChega em cerca de 15 minutos.',['Voltar ao menu']);
- else if(k.includes('hor')||k.includes('end'))botas('Abrimos todos os dias, das 18h às 23h.\n📍 Rua Exemplo, 123 - Centro',['Voltar ao menu']);
- else if(k.includes('atend'))botas('Certo, vou chamar um atendente. Ele responde nesta mesma conversa em instantes. 🙂',['Voltar ao menu']);
+ else if(k.includes('pedido')||k.includes('status'))botas('Encontrei seu último pedido #1042:\n- Recebido\n- Em preparo\n- Saiu para entrega às 20:12\nChega em cerca de 15 minutos.',['Voltar ao menu']);
+ else if(k.includes('hor')||k.includes('end'))botas('Abrimos todos os dias, das 18h às 23h.\nRua Exemplo, 123 - Centro',['Voltar ao menu']);
+ else if(k.includes('atend'))botas('Certo, vou chamar um atendente. Ele responde nesta mesma conversa em instantes.',['Voltar ao menu']);
  else if(k.includes('menu')||k.includes('voltar')||k.includes('oi')||k.includes('olá')||k.includes('ola'))botas('Como posso ajudar?');
  else botas('Não entendi muito bem. Escolha uma das opções abaixo ou fale com um atendente.')}
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();if(t.value.trim()){fala(t.value.trim());t.value=''}});
-botas('Olá! 👋 Eu sou o assistente do Burger do Zé. Como posso ajudar?');
+botas('Olá! Eu sou o assistente do Burger do Zé. Como posso ajudar?');
 </script>
 </body></html>

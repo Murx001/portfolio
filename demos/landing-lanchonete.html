@@ -14,14 +14,14 @@ header{display:flex;justify-content:space-between;align-items:center;padding:18p
 .hero h1{font-size:clamp(34px,5vw,58px);line-height:1.05;font-weight:900;letter-spacing:-.02em}
 .hero h1 em{color:#e8590c;font-style:normal}
 .hero p{font-size:19px;margin:18px 0 26px;color:#5b4636;max-width:520px}
-.prato{aspect-ratio:1;max-width:420px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd166,#e8590c 60%,#9a3412);display:flex;align-items:center;justify-content:center;font-size:150px;box-shadow:0 30px 60px rgba(194,65,12,.35)}
+.prato{aspect-ratio:1;max-width:420px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd166,#e8590c 60%,#9a3412);box-shadow:0 30px 60px rgba(194,65,12,.35)}
 .faixa{background:#2b1d14;color:#fff;display:flex;justify-content:space-around;flex-wrap:wrap;gap:16px;padding:26px 6vw;text-align:center}
 .faixa b{display:block;font-size:30px;color:#ffd166}
 section{padding:60px 6vw}
 h2{font-size:32px;font-weight:900;margin-bottom:26px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
 .item{background:#fff;border-radius:20px;padding:24px;box-shadow:0 8px 24px rgba(43,29,20,.08)}
-.item .e{font-size:46px}.item h3{margin:8px 0 4px}.item .p{color:#e8590c;font-weight:800;font-size:20px;margin-top:10px}
+.item .e{font-size:30px;font-weight:800;color:#e8590c;letter-spacing:.1em}.item h3{margin:8px 0 4px}.item .p{color:#e8590c;font-weight:800;font-size:20px;margin-top:10px}
 .dep{background:#ffe8cc}
 .dep blockquote{background:#fff;border-radius:20px;padding:22px;font-style:italic}
 .dep cite{display:block;margin-top:10px;font-style:normal;font-weight:700;color:#c2410c}
@@ -38,14 +38,14 @@ footer{background:#2b1d14;color:#bba;text-align:center;padding:26px;font-size:14
   <div><h1>O hambúrguer que <em>você lembra</em> no dia seguinte</h1>
   <p>Carne na chapa, pão feito na casa e molho secreto. Entrega rápida na cidade toda.</p>
   <a class="btn" href="#pedido">Quero o meu</a></div>
-  <div class="prato">🍔</div>
+  <div class="prato"></div>
 </div>
 <div class="faixa"><div><b>4,9</b>nota dos clientes</div><div><b>30 min</b>entrega média</div><div><b>+2.000</b>pedidos por mês</div></div>
 <section><h2>Mais pedidos</h2>
   <div class="cards">
-    <div class="item"><div class="e">🍔</div><h3>Clássico</h3><p>Carne 160 g, queijo, alface e molho da casa.</p><div class="p">R$ 24</div></div>
-    <div class="item"><div class="e">🥓</div><h3>Bacon Total</h3><p>Dobro de bacon crocante e cheddar.</p><div class="p">R$ 31</div></div>
-    <div class="item"><div class="e">🍟</div><h3>Combo Família</h3><p>3 hambúrgueres, batata grande e refri 2 L.</p><div class="p">R$ 79</div></div>
+    <div class="item"><div class="e">01</div><h3>Clássico</h3><p>Carne 160 g, queijo, alface e molho da casa.</p><div class="p">R$ 24</div></div>
+    <div class="item"><div class="e">02</div><h3>Bacon Total</h3><p>Dobro de bacon crocante e cheddar.</p><div class="p">R$ 31</div></div>
+    <div class="item"><div class="e">03</div><h3>Combo Família</h3><p>3 hambúrgueres, batata grande e refri 2 L.</p><div class="p">R$ 79</div></div>
   </div></section>
 <section class="dep"><h2>Quem pede, volta</h2>
   <div class="cards">
