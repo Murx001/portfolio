@@ -2,7 +2,7 @@
    categoria: "site" | "landing" | "automacao"
    preco: texto livre (ex.: "a partir de R$ 600"). Troque pelos seus valores.
    demo: caminho da página de demonstração. */
-const WHATSAPP = "55SEUNUMERO"; // só números, com 55 e DDD
+const WHATSAPP = "5537999139231"; // só números, com 55 e DDD
 
 const CATALOGO = [
   {
