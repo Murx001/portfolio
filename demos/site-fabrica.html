@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo: Site institucional de fábrica</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:#1f2937;line-height:1.6;background:#fff}
+.demo-bar{background:#111;color:#ddd;font-size:13px;padding:8px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.demo-bar a{color:#4cc3f0}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;border-bottom:1px solid #e5e7eb;position:sticky;top:0;background:#fff;z-index:5}
+.logo{font-weight:800;font-size:20px;color:#0f3d5e}
+nav ul{display:flex;gap:26px;list-style:none}nav a{color:#374151;text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{color:#0f6fb0}
+.hero{background:linear-gradient(120deg,#0f3d5e,#0f6fb0);color:#fff;padding:90px 6vw}
+.hero h1{font-size:clamp(32px,5vw,54px);max-width:720px;line-height:1.1}
+.hero p{max-width:560px;margin:18px 0 28px;font-size:18px;opacity:.9}
+.btn{display:inline-block;background:#fff;color:#0f3d5e;font-weight:700;padding:13px 26px;text-decoration:none;border-radius:6px}
+section{padding:70px 6vw}
+h2{font-size:30px;color:#0f3d5e;margin-bottom:8px}
+.sub{color:#6b7280;margin-bottom:30px}
+.sobre{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.foto{aspect-ratio:4/3;background:linear-gradient(135deg,#dbeafe,#93c5fd);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:90px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;margin-top:26px}
+.nums div{border-left:4px solid #0f6fb0;padding-left:14px}.nums b{display:block;font-size:30px;color:#0f3d5e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.prod{border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;transition:.2s}
+.prod:hover{box-shadow:0 12px 28px rgba(15,61,94,.15);transform:translateY(-3px)}
+.prod .img{height:140px;display:flex;align-items:center;justify-content:center;font-size:56px}
+.prod div:last-child{padding:16px}.prod h3{color:#0f3d5e;font-size:17px}.prod p{font-size:14px;color:#6b7280}
+.cinza{background:#f3f4f6}
+.contato{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+input,textarea{width:100%;padding:12px 14px;border:1px solid #d1d5db;border-radius:6px;font:inherit;margin-bottom:12px}
+button{background:#0f6fb0;color:#fff;border:0;padding:13px 26px;border-radius:6px;font-weight:700;cursor:pointer;font-size:15px}
+#ok{display:none;margin-top:12px;color:#166534;font-weight:600}
+footer{background:#0f3d5e;color:#cbd5e1;text-align:center;padding:26px;font-size:14px}
+@media(max-width:760px){.sobre,.contato{grid-template-columns:1fr}nav ul{display:none}}
+</style></head><body>
+<div class="demo-bar"><span>Demonstração de site institucional · conteúdo fictício</span><a href="../index.html#catalogo">← Voltar ao catálogo</a></div>
+<nav><div class="logo">Calçados Modelo</div><ul><li><a href="#sobre">Sobre</a></li><li><a href="#produtos">Produtos</a></li><li><a href="#contato">Contato</a></li></ul></nav>
+<div class="hero"><h1>Calçados com qualidade de indústria para o seu negócio</h1><p>Produção própria, entrega no prazo e atendimento direto para lojistas e revendedores.</p><a class="btn" href="#contato">Solicitar catálogo</a></div>
+<section id="sobre"><div class="sobre"><div><h2>Quem somos</h2><p class="sub">Mais de 15 anos fazendo calçado.</p><p>Somos uma fábrica familiar que cresceu atendendo lojistas de todo o país. Cuidamos de cada etapa, do corte à expedição, para entregar par após par com o mesmo padrão.</p>
+<div class="nums"><div><b>15+</b>anos de mercado</div><div><b>5 mil</b>pares por mês</div><div><b>300</b>lojas atendidas</div></div></div><div class="foto">👟</div></div></section>
+<section id="produtos" class="cinza"><h2>Linhas de produtos</h2><p class="sub">Modelos fictícios para a demonstração.</p>
+<div class="grid">
+<div class="prod"><div class="img" style="background:#e0f2fe">👟</div><div><h3>Linha Esportiva</h3><p>Leves e confortáveis, para o dia a dia.</p></div></div>
+<div class="prod"><div class="img" style="background:#fce7f3">👡</div><div><h3>Linha Feminina</h3><p>Cores da estação e sola macia.</p></div></div>
+<div class="prod"><div class="img" style="background:#dcfce7">🥾</div><div><h3>Linha Trabalho</h3><p>Resistentes e antiderrapantes.</p></div></div>
+<div class="prod"><div class="img" style="background:#fef3c7">🧒</div><div><h3>Linha Infantil</h3><p>Fáceis de calçar e de lavar.</p></div></div>
+</div></section>
+<section id="contato"><div class="contato"><div><h2>Fale com a gente</h2><p class="sub">Respondemos em até 1 dia útil.</p><p>📍 Rua Exemplo, 100 · Nova Serrana, MG<br>📞 (37) 0000-0000<br>✉️ contato@exemplo.com</p></div>
+<form id="f"><input required placeholder="Nome da loja"><input required type="email" placeholder="E-mail"><textarea rows="4" placeholder="Mensagem"></textarea><button>Enviar mensagem</button><div id="ok">Mensagem recebida! (demonstração: nada foi enviado)</div></form></div></section>
+<footer>© Calçados Modelo · todos os direitos reservados</footer>
+<script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block'})</script>
+</body></html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Max | Portfólio | Sistemas, automações e sites</title>
+<meta name="description" content="Sistemas sob medida, automações e sites. Veja demonstrações de projetos reais.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+  <a class="logo" href="#inicio"><span class="rombo"></span> MAX</a>
+  <nav>
+    <a href="#projetos">Projetos</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <a class="btn pequeno" href="#contato">Falar comigo</a>
+</header>
+
+<main>
+  <section id="inicio" class="hero">
+    <p class="chamada">// sistemas, automações e sites</p>
+    <h1>Ferramentas feitas para a rotina da sua empresa</h1>
+    <p class="lead">Desenvolvo sistemas de controle de produção e estoque, automações de WhatsApp e marketplaces, e sites. Tudo testado na prática, dentro de um ambiente de produção real.</p>
+    <div class="acoes">
+      <a class="btn" href="#projetos">Ver demonstrações</a>
+      <a class="btn fantasma" href="#contato">Pedir uma demo ao vivo</a>
+    </div>
+    <ul class="numeros">
+      <li><b>+400</b><span>pares controlados na demo</span></li>
+      <li><b>3</b><span>áreas: produção, estoque, vendas</span></li>
+      <li><b>24 h</b><span>proposta por escrito</span></li>
+    </ul>
+  </section>
+
+  <section id="projetos">
+    <h2>Projetos</h2>
+    <p class="sub">// clique em um projeto para ver as telas</p>
+    <div id="lista-projetos" class="grade"></div>
+  </section>
+
+  <section id="sobre">
+    <h2>Sobre</h2>
+    <p class="sub">// quem faz</p>
+    <div class="bloco">
+      <p>Trabalho com PCP (planejamento e controle da produção) em um ambiente de produção e desenvolvo sistemas e automações fora do horário, por projeto. Conheço a rotina de quem lança estoque, abre ficha e fecha pedido, e isso aparece no jeito que as ferramentas funcionam.</p>
+      <ul class="tags">
+        <li>Controle de produção</li><li>Estoque</li><li>Node.js</li><li>PostgreSQL</li>
+        <li>Automação de WhatsApp</li><li>Shopee e Mercado Livre</li><li>Bling</li><li>Sites</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="catalogo">
+    <h2>Catálogo de demos</h2>
+    <p class="sub">// teste antes de contratar: abra a demo e navegue como o seu cliente navegaria</p>
+    <div class="filtros" id="filtros"></div>
+    <div id="lista-catalogo" class="grade"></div>
+    <p class="nota">Os valores são o ponto de partida. O preço final depende do que você precisa. A proposta chega por escrito em até 24 horas.</p>
+  </section>
+
+  <section id="contato" class="contato">
+    <h2>Vamos conversar</h2>
+    <p class="lead">Quer ver o sistema funcionando na sua tela? A demonstração leva cerca de 20 minutos e não tem compromisso.</p>
+    <div class="acoes">
+      <a class="btn" href="https://wa.me/55SEUNUMERO?text=Oi!%20Quero%20ver%20uma%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <a class="btn fantasma" href="mailto:seuemail@exemplo.com">Enviar e-mail</a>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="ano"></span> MAX · Nova Serrana, MG</footer>
+
+<!-- janela com as telas do projeto -->
+<div id="janela" class="janela" hidden>
+  <div class="janela-caixa">
+    <button class="fechar" id="fechar" aria-label="Fechar">×</button>
+    <h3 id="j-titulo"></h3>
+    <p id="j-desc"></p>
+    <div id="j-telas" class="telas"></div>
+    <div class="acoes">
+      <a class="btn" id="j-demo" href="#contato">Pedir demo ao vivo</a>
+    </div>
+  </div>
+</div>
+
+<script src="projetos.js"></script>
+<script src="catalogo.js"></script>
+<script src="app.js"></script>
+<script src="catalogo-ui.js"></script>
+</body>
+</html>

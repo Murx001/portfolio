@@ -1,0 +1,51 @@
+/* Catálogo de demos à venda.
+   categoria: "site" | "landing" | "automacao"
+   preco: texto livre (ex.: "a partir de R$ 600"). Troque pelos seus valores.
+   demo: caminho da página de demonstração. */
+const WHATSAPP = "55SEUNUMERO"; // só números, com 55 e DDD
+
+const CATALOGO = [
+  {
+    id: "landing-lanchonete",
+    categoria: "landing",
+    titulo: "Landing page para delivery",
+    descricao: "Página única que vende: chamada forte, cardápio, depoimentos e formulário de pedido. Pronta para receber o tráfego do Instagram ou de anúncios.",
+    inclui: ["Visual personalizado", "Botão de WhatsApp", "Formulário de pedido", "Abre rápido no celular"],
+    preco: "Sob consulta",
+    prazo: "3 a 5 dias",
+    demo: "demos/landing-lanchonete.html",
+    cor: "#e8590c",
+    icone: "🍔"
+  },
+  {
+    id: "site-fabrica",
+    categoria: "site",
+    titulo: "Site institucional",
+    descricao: "Site completo para indústrias e empresas: quem somos, produtos, números e contato. Passa confiança para quem pesquisa antes de comprar.",
+    inclui: ["Várias seções", "Catálogo de produtos", "Formulário de contato", "Pronto para o Google"],
+    preco: "Sob consulta",
+    prazo: "7 a 10 dias",
+    demo: "demos/site-fabrica.html",
+    cor: "#0f6fb0",
+    icone: "🏭"
+  },
+  {
+    id: "automacao-whatsapp",
+    categoria: "automacao",
+    titulo: "Atendimento automático no WhatsApp",
+    descricao: "Um assistente que responde 24 horas: mostra cardápio ou catálogo, consulta o status do pedido e chama um atendente quando precisa.",
+    inclui: ["Menu com botões", "Respostas por palavra-chave", "Passa para atendente", "Integração com seu sistema"],
+    preco: "Sob consulta",
+    prazo: "7 a 14 dias",
+    demo: "demos/automacao-whatsapp.html",
+    cor: "#00a884",
+    icone: "🤖"
+  }
+];
+
+const CATEGORIAS = [
+  { id: "todos", nome: "Todos" },
+  { id: "site", nome: "Sites" },
+  { id: "landing", nome: "Landing pages" },
+  { id: "automacao", nome: "Automações" }
+];

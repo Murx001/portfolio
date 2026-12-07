@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo: Landing page de lanchonete</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:#2b1d14;background:#fff8ef;line-height:1.55}
+.demo-bar{background:#111;color:#ddd;font-size:13px;padding:8px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.demo-bar a{color:#4cc3f0}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 6vw}
+.logo{font-weight:900;font-size:22px;color:#c2410c;letter-spacing:-.02em}
+.btn{display:inline-block;background:#e8590c;color:#fff;font-weight:800;padding:14px 28px;border-radius:999px;border:0;font-size:16px;cursor:pointer;text-decoration:none}
+.btn:hover{background:#c2410c}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:30px 6vw 60px}
+.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.05;font-weight:900;letter-spacing:-.02em}
+.hero h1 em{color:#e8590c;font-style:normal}
+.hero p{font-size:19px;margin:18px 0 26px;color:#5b4636;max-width:520px}
+.prato{aspect-ratio:1;max-width:420px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd166,#e8590c 60%,#9a3412);display:flex;align-items:center;justify-content:center;font-size:150px;box-shadow:0 30px 60px rgba(194,65,12,.35)}
+.faixa{background:#2b1d14;color:#fff;display:flex;justify-content:space-around;flex-wrap:wrap;gap:16px;padding:26px 6vw;text-align:center}
+.faixa b{display:block;font-size:30px;color:#ffd166}
+section{padding:60px 6vw}
+h2{font-size:32px;font-weight:900;margin-bottom:26px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.item{background:#fff;border-radius:20px;padding:24px;box-shadow:0 8px 24px rgba(43,29,20,.08)}
+.item .e{font-size:46px}.item h3{margin:8px 0 4px}.item .p{color:#e8590c;font-weight:800;font-size:20px;margin-top:10px}
+.dep{background:#ffe8cc}
+.dep blockquote{background:#fff;border-radius:20px;padding:22px;font-style:italic}
+.dep cite{display:block;margin-top:10px;font-style:normal;font-weight:700;color:#c2410c}
+form{max-width:480px;display:grid;gap:12px}
+input{padding:14px 16px;border:2px solid #f0d9bd;border-radius:14px;font-size:16px}
+input:focus{outline:none;border-color:#e8590c}
+#ok{display:none;background:#d3f9d8;color:#1b5e20;padding:16px;border-radius:14px;font-weight:700}
+footer{background:#2b1d14;color:#bba;text-align:center;padding:26px;font-size:14px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.prato{max-width:260px;font-size:100px}}
+</style></head><body>
+<div class="demo-bar"><span>Demonstração de landing page · conteúdo fictício</span><a href="../index.html#catalogo">← Voltar ao catálogo</a></div>
+<header><div class="logo">Burger do Zé</div><a class="btn" href="#pedido">Peça agora</a></header>
+<div class="hero">
+  <div><h1>O hambúrguer que <em>você lembra</em> no dia seguinte</h1>
+  <p>Carne na chapa, pão feito na casa e molho secreto. Entrega rápida na cidade toda.</p>
+  <a class="btn" href="#pedido">Quero o meu</a></div>
+  <div class="prato">🍔</div>
+</div>
+<div class="faixa"><div><b>4,9</b>nota dos clientes</div><div><b>30 min</b>entrega média</div><div><b>+2.000</b>pedidos por mês</div></div>
+<section><h2>Mais pedidos</h2>
+  <div class="cards">
+    <div class="item"><div class="e">🍔</div><h3>Clássico</h3><p>Carne 160 g, queijo, alface e molho da casa.</p><div class="p">R$ 24</div></div>
+    <div class="item"><div class="e">🥓</div><h3>Bacon Total</h3><p>Dobro de bacon crocante e cheddar.</p><div class="p">R$ 31</div></div>
+    <div class="item"><div class="e">🍟</div><h3>Combo Família</h3><p>3 hambúrgueres, batata grande e refri 2 L.</p><div class="p">R$ 79</div></div>
+  </div></section>
+<section class="dep"><h2>Quem pede, volta</h2>
+  <div class="cards">
+    <blockquote>“Chegou quente e no horário. Virei cliente fiel.”<cite>Marina, Centro</cite></blockquote>
+    <blockquote>“O Bacon Total é covardia. Melhor da cidade.”<cite>Rafael, Bairro Novo</cite></blockquote>
+  </div></section>
+<section id="pedido"><h2>Faça seu pedido</h2>
+  <form id="f"><input required placeholder="Seu nome"><input required placeholder="WhatsApp com DDD"><button class="btn">Enviar pedido</button>
+  <div id="ok">Recebemos! Em instantes chamamos você no WhatsApp. (demonstração: nada foi enviado)</div></form></section>
+<footer>Burger do Zé · Rua Exemplo, 123 · Aberto todos os dias, 18h às 23h</footer>
+<script>document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block';this.querySelector('button').disabled=true})</script>
+</body></html>
