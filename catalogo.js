@@ -10,7 +10,7 @@ const CATALOGO = [
     categoria: "automacao",
     titulo: "Etiqueta de envio + checklist em uma só",
     descricao: "Junta etiqueta e lista de empacotamento em uma única etiqueta térmica 100x150 mm. Menos papel, menos tempo no empacotamento.",
-    inclui: ["Roda no navegador", "Saída em ZPL", "Impressão direta", "Kits mantêm originais"],
+    inclui: ["Teste com a sua etiqueta", "Roda no navegador", "Saída em ZPL", "Kits mantêm originais"],
     preco: "Sob consulta",
     prazo: "7 a 15 dias",
     demo: "demos/etiqueta-shopee.html",

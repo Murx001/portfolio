@@ -4,7 +4,7 @@ const PROJETOS = [
   {
     titulo: "Etiqueta de Envio + Checklist em Uma Só",
     resumo: "Junta as duas páginas que o marketplace gera em uma única etiqueta 100x150 mm para a impressora térmica.",
-    descricao: "Programa que roda no navegador e transforma a etiqueta de envio e a lista de empacotamento em uma etiqueta só, pronta para impressora térmica (ZPL). A etiqueta original é copiada sem redimensionar, para o leitor de código de barras continuar lendo, e só o essencial da checklist (produto, variação, quantidade e SKU) vira um canhoto no topo. Pedidos com 3 ou mais itens mantêm as etiquetas originais. Também reduz o calor na cabeça da impressora. Na demonstração você monta até 10 pedidos fictícios e vê o antes e o depois.",
+    descricao: "Programa que roda no navegador e transforma a etiqueta de envio e a lista de empacotamento em uma etiqueta só, pronta para impressora térmica (ZPL). A etiqueta original é copiada sem redimensionar, para o leitor de código de barras continuar lendo, e só o essencial da checklist (produto, variação, quantidade e SKU) vira um canhoto no topo. Pedidos com 3 ou mais itens mantêm as etiquetas originais. Também reduz o calor na cabeça da impressora. Na demonstração você pode montar até 10 pedidos fictícios ou soltar o seu próprio arquivo de etiquetas, que é convertido no seu navegador sem enviar nada para servidor, e baixar o ZPL pronto. Há também um passo a passo de como baixar o arquivo certo no marketplace.",
     tags: ["JavaScript", "ZPL", "Impressão térmica", "Sem servidor", "Marketplaces"],
     capa: "assets/etiqueta-antes-depois.jpg",
     telas: [

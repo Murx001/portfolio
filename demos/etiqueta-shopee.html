@@ -84,6 +84,29 @@ select:focus,input:focus{outline:none;border-color:var(--d)}
 .nota{color:var(--s);font-size:13px;margin-top:22px;max-width:780px}
 .nota b{color:var(--t)}
 @media(max-width:1000px){.grade{grid-template-columns:1fr}.cmp{grid-template-columns:1fr}.seta{transform:rotate(90deg);justify-self:center}}
+
+.modos{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.modo{background:transparent;border:1px solid var(--b);color:var(--s);padding:12px 22px;cursor:pointer;font-family:Bahnschrift,Consolas,sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:.1em;transition:all .2s}
+.modo:hover{color:var(--d);border-color:var(--d)}.modo.on{background:var(--d2);border-color:var(--d2);color:#fff}
+.real-top{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.passos{list-style:none;counter-reset:p;display:grid;gap:10px;margin-top:6px}
+.passos li{counter-increment:p;position:relative;padding:8px 12px 8px 48px;background:#08080a;border:1px solid var(--b);font-size:14px;animation:entra .4s ease both}
+.passos li::before{content:counter(p);position:absolute;left:10px;top:8px;width:26px;height:26px;background:var(--d);color:#06101d;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:Consolas,monospace}
+.passos b{color:var(--d)}
+.dica{color:var(--s);font-size:12.5px;margin-top:10px}
+.drop{border:2px dashed var(--b);padding:34px 20px;text-align:center;cursor:pointer;transition:all .2s;background:#08080a}
+.drop:hover,.drop.sobre{border-color:var(--d);background:#0a1418;box-shadow:0 0 30px rgba(76,195,240,.15)}
+.drop b{display:block;font-size:17px;margin-bottom:6px;font-family:Bahnschrift,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.drop span{color:var(--s);font-size:13px}
+.priv{color:#7be3cf;font-size:12.5px;margin-top:10px}
+.status{margin-top:12px;font-size:14px;min-height:20px}.status.erro{color:#f87171}.status.ok{color:var(--ok)}
+.barra{height:4px;background:#17171b;margin-top:10px;display:none}.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--d),var(--d2));transition:width .2s}
+.res{margin-top:22px}
+.cv{width:300px;max-width:100%;height:auto;background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.6);display:block;animation:imprime .7s cubic-bezier(.2,.8,.2,1) both}
+.cv.p{width:200px}
+.avs{color:#f59e0b;font-size:13px;margin:6px 0}
+.tag.t-sem{color:var(--s);border-color:var(--s)}
+@media(max-width:1000px){.real-top{grid-template-columns:1fr}}
 </style></head><body>
 <div class="demo-bar"><span>Demonstração de ferramenta de impressão · dados fictícios, nada é impresso nem enviado</span><a href="../index.html#catalogo">← Voltar ao catálogo</a></div>
 <div class="wrap">
@@ -97,7 +120,8 @@ select:focus,input:focus{outline:none;border-color:var(--d)}
   <div class="stat"><b id="s-depois">0</b><span>folhas com a ferramenta</span></div>
   <div class="stat"><b id="s-eco">0%</b><span>de papel economizado</span></div>
  </div>
- <div class="grade">
+ <div class="modos"><button class="modo on" data-m="teste">Pedidos de teste</button><button class="modo" data-m="real">Usar minha etiqueta</button></div>
+ <div class="grade" id="modo-teste">
   <div class="painel">
    <h2>Montar pedido <small id="cont">0/10</small></h2>
    <label>Produto</label><select id="prod"></select>
@@ -116,7 +140,33 @@ select:focus,input:focus{outline:none;border-color:var(--d)}
    <p class="nota"><b>Como funciona:</b> a etiqueta de envio é copiada sem redimensionar (o leitor de código de barras não lê código reescalado) e só o branco desnecessário é encurtado. A checklist é lida e só o essencial (produto, variação, quantidade e SKU) vira um canhoto no topo. Com 3 ou mais itens, saem as etiquetas originais. Esta demonstração simula o resultado com dados inventados.</p>
   </div>
  </div>
+ <div id="modo-real" hidden>
+  <div class="real-top">
+   <div class="painel">
+    <h2>Como baixar a etiqueta</h2>
+    <ol class="passos">
+     <li>Entre na <b>Central do Vendedor</b> e abra <b>Pedidos &gt; Para enviar</b> (Logística).</li>
+     <li>Marque os pedidos que quer imprimir (nesta demonstração, até <b>10</b>).</li>
+     <li>Clique em <b>Imprimir documentos de envio</b> (ou "Baixar documentos").</li>
+     <li>Escolha <b>Etiqueta de Envio e Lista de Empacotamento</b>. É esta opção que traz a <b>segunda folha</b>, a de separação (checklist).</li>
+     <li>No formato, escolha a opção de <b>impressora térmica (ZPL)</b> e baixe o arquivo <b>.zip</b>. Não precisa abrir nem descompactar.</li>
+     <li>Solte o arquivo na caixa ao lado e veja a etiqueta única pronta.</li>
+    </ol>
+    <p class="dica">Os nomes de menus e botões podem mudar quando o marketplace atualiza a tela. O importante é baixar o documento com <b>etiqueta + lista de empacotamento</b> em ZPL.</p>
+   </div>
+   <div class="painel">
+    <h2>Converta a sua etiqueta <small id="real-cont">0/10</small></h2>
+    <label class="drop" id="drop" style="display:block"><input type="file" id="arq" accept=".zip,.txt,.zpl" hidden><b>Solte o arquivo aqui</b><span>ou clique para escolher (.zip ou .txt da etiqueta)</span></label>
+    <div class="barra" id="barra"><i></i></div>
+    <div class="status" id="status"></div>
+    <p class="priv">Seu arquivo é processado aqui, no seu navegador. Nada é enviado nem guardado.</p>
+    <div class="linha"><button class="btn" id="real-zpl" disabled>Baixar .zpl convertido</button><button class="btn f" id="real-limpa">Limpar</button></div>
+   </div>
+  </div>
+  <div class="res" id="res"></div>
+ </div>
 </div>
+<script src="etiqueta-core.js?v=1"></script>
 <script src="efeitos.js?v=1"></script>
 <script>
 const MAX=10;
@@ -214,6 +264,62 @@ $('zpl').onclick=()=>{
   z+='^PQ1,0,0,N^XZ\n';
  });
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([z],{type:'text/plain'}));a.download='etiquetas-teste.zpl';a.click();
+};
+/* ---- modo: usar minha etiqueta ---- */
+document.querySelectorAll('.modo').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.modo').forEach(x=>x.classList.toggle('on',x===b));
+ $('modo-teste').hidden=b.dataset.m!=='teste';$('modo-real').hidden=b.dataset.m!=='real';
+ if(b.dataset.m==='teste')desenha();else statsReal();
+});
+let real={res:[],sel:0};
+const pausa=()=>new Promise(r=>setTimeout(r,0));
+function statsReal(){
+ const n=real.res.length,a=real.res.reduce((s,r)=>s+r.antes,0),d=real.res.reduce((s,r)=>s+r.final.length,0);
+ conta('s-ped',n);conta('s-antes',a);conta('s-depois',d);conta('s-eco',a?Math.round((1-d/a)*100):0);$('real-cont').textContent=n+'/'+MAX;
+}
+function stat(msg,cls){$('status').textContent=msg;$('status').className='status '+(cls||'')}
+async function processa(file){
+ if(!file)return;real={res:[],sel:0};$('res').innerHTML='';$('real-zpl').disabled=true;$('barra').style.display='block';$('barra').firstChild.style.width='5%';
+ stat('Lendo o arquivo...');
+ try{
+  const txt=await EtqCore.lerArquivo(file);await pausa();
+  const imgs=await EtqCore.imagensDoZpl(txt);
+  if(!imgs.length){stat('Não encontrei etiquetas neste arquivo. Baixe o documento em formato ZPL (térmica).','erro');$('barra').style.display='none';return}
+  const {pedidos,avisos}=EtqCore.montarTudo(imgs);
+  if(!pedidos.length){stat('Não encontrei etiquetas de envio. Confira se baixou a "Etiqueta de Envio e Lista de Empacotamento".','erro');$('barra').style.display='none';return}
+  const lista=pedidos.slice(0,MAX);
+  for(let i=0;i<lista.length;i++){
+   stat('Convertendo pedido '+(i+1)+' de '+lista.length+'...');$('barra').firstChild.style.width=(10+90*(i+1)/lista.length)+'%';await pausa();
+   const m=EtqCore.montarPedido(lista[i]);
+   real.res.push({n:lista[i].n,antes:1+lista[i].checklists.length,orig:[lista[i].etiqueta].concat(lista[i].checklists),final:m.etiquetas,tipo:m.tipo,itens:m.itens,aviso:m.aviso,claras:m.claras});
+  }
+  $('barra').style.display='none';
+  let msg=pedidos.length+' pedido'+(pedidos.length>1?'s':'')+' encontrado'+(pedidos.length>1?'s':'')+'.';
+  if(pedidos.length>MAX)msg+=' A demonstração converte os '+MAX+' primeiros.';
+  avisos.forEach(a=>msg+=' '+a);
+  stat(msg,'ok');$('real-zpl').disabled=false;desenhaReal();statsReal();
+ }catch(e){console.error(e);stat('Não consegui ler este arquivo. Use o .zip ou .txt baixado direto do marketplace.','erro');$('barra').style.display='none'}
+}
+function tagReal(r){return r.tipo==='unica'?['t-um','Etiqueta única']:r.tipo==='kit'?['t-kit','Originais mantidas']:['t-sem','Só etiqueta']}
+function desenhaReal(){
+ const el=$('res');if(!real.res.length){el.innerHTML='';return}
+ el.innerHTML='<div class="grade" style="grid-template-columns:300px 1fr"><div class="painel"><h2>Pedidos lidos</h2><div class="lista" id="lista-real"></div></div><div id="prev-real"></div></div>';
+ $('lista-real').innerHTML=real.res.map((r,i)=>{const [c,n]=tagReal(r);return '<div class="ped '+(i===real.sel?'on':'')+'" data-i="'+i+'"><div><b>Pedido '+r.n+'</b><small>'+r.itens+' '+(r.itens===1?'item':'itens')+'</small></div><span class="tag '+c+'">'+n+'</span></div>'}).join('');
+ $('lista-real').querySelectorAll('.ped').forEach(d=>d.onclick=()=>{real.sel=+d.dataset.i;desenhaReal()});
+ const r=real.res[real.sel],prev=$('prev-real');
+ prev.innerHTML='<div class="cmp"><div class="col"><h3>Antes · <b>'+r.antes+' folhas</b></h3><div class="folhas" id="cv-antes"></div></div><div class="seta">&gt;&gt;</div><div class="col"><h3>Depois · <b>'+r.final.length+(r.final.length>1?' folhas':' folha')+'</b></h3><div class="folhas" id="cv-depois"></div></div></div>'+r.aviso.map(a=>'<div class="avs">'+a+'</div>').join('')+(r.claras?'<div class="avs" style="color:var(--s)">Áreas pretas de rota clareadas ('+r.claras+') para esquentar menos a cabeça da impressora.</div>':'');
+ r.orig.forEach(I=>{const c=EtqCore.paraCanvas(I,document.createElement('canvas'));c.className='cv p';$('cv-antes').appendChild(c)});
+ r.final.forEach(I=>{const c=EtqCore.paraCanvas(I,document.createElement('canvas'));c.className='cv';$('cv-depois').appendChild(c)});
+}
+const drop=$('drop'),arq=$('arq');
+arq.onchange=()=>processa(arq.files[0]);
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('sobre')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('sobre')}));
+drop.addEventListener('drop',e=>processa(e.dataTransfer.files[0]));
+$('real-limpa').onclick=()=>{real={res:[],sel:0};$('res').innerHTML='';$('real-zpl').disabled=true;stat('');arq.value='';statsReal()};
+$('real-zpl').onclick=async()=>{
+ let z='';for(const r of real.res)for(const I of r.final)z+=await EtqCore.paraZplZ64(I);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([z],{type:'text/plain'}));a.download='etiquetas-convertidas.zpl';a.click();
 };
 popula();pintaRasc();desenha();
 </script>
