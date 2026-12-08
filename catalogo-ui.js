@@ -46,8 +46,15 @@
       meta.appendChild(el("span", "", "Prazo: " + i.prazo));
       corpo.appendChild(meta);
       const acoes = el("div", "acoes");
-      const demo = el("a", "btn pequeno", "Ver demo");
-      demo.href = i.demo; demo.target = "_blank"; demo.rel = "noopener";
+      let demo;
+      if (i.demo) {
+        demo = el("a", "btn pequeno", "Ver demo");
+        demo.href = i.demo; demo.target = "_blank"; demo.rel = "noopener";
+      } else {
+        demo = el("button", "btn pequeno", "Ver telas");
+        demo.type = "button";
+        demo.addEventListener("click", function () { abrirProjeto(i.projeto); });
+      }
       const quero = el("a", "btn pequeno fantasma", "Quero este");
       quero.href = zap(i); quero.target = "_blank"; quero.rel = "noopener";
       acoes.appendChild(demo); acoes.appendChild(quero);

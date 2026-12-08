@@ -30,6 +30,18 @@ const CATALOGO = [
     mini: "assets/mini-painel.jpg"
   },
   {
+    id: "controle-producao",
+    categoria: "sistema",
+    titulo: "Sistema de controle de produção",
+    descricao: "Estoque por modelo e numeração, entrada e saída pelo leitor de código de barras, fichas de produção e relatórios.",
+    inclui: ["Leitor de código de barras", "Saldo por tamanho com metas", "Fichas de produção", "Relatórios"],
+    preco: "Sob consulta",
+    prazo: "15 a 30 dias",
+    projeto: "Controle de Produção",
+    cor: "#f59e0b",
+    mini: "assets/mini-producao.jpg"
+  },
+  {
     id: "landing-lanchonete",
     categoria: "landing",
     titulo: "Landing page para delivery",

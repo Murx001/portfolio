@@ -14,12 +14,15 @@
   var alvo = document.getElementById("digita");
   if (alvo) {
     var frases = ["Painéis que reúnem várias plataformas", "Automações de WhatsApp que respondem sozinhas", "Sites e landing pages que vendem", "Sistemas de produção e estoque"];
-    if (reduz) alvo.textContent = frases[0];
+    // cópias invisíveis de todas as frases seguram a altura: o texto digitado não empurra a página
+    frases.forEach(function (t) { var s = document.createElement("span"); s.className = "medida"; s.setAttribute("aria-hidden", "true"); s.textContent = t; alvo.appendChild(s); });
+    var vivo = document.createElement("span"); vivo.className = "vivo"; alvo.appendChild(vivo);
+    if (reduz) vivo.textContent = frases[0];
     else (function () {
       var f = 0, i = 0, apaga = false;
       function passo() {
         var t = frases[f];
-        alvo.textContent = t.slice(0, i);
+        vivo.textContent = t.slice(0, i);
         if (!apaga && i === t.length) { apaga = true; return setTimeout(passo, 1700); }
         if (apaga && i === 0) { apaga = false; f = (f + 1) % frases.length; }
         i += apaga ? -1 : 1;
@@ -57,7 +60,10 @@
   var c = document.createElement("canvas"); c.id = "fundo"; document.body.insertBefore(c, document.body.firstChild);
   var x = c.getContext("2d"), W, H, N = [], mouse = { x: -999, y: -999 };
   function tam() {
+    // no celular a barra do navegador muda só a altura: não refaz os pontos (senão o fundo pisca)
+    var mesmaLargura = W === innerWidth;
     W = c.width = innerWidth; H = c.height = innerHeight;
+    if (mesmaLargura) return;
     var n = Math.min(90, Math.floor(W * H / 22000)); N = [];
     for (var i = 0; i < n; i++) N.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() < .12 ? 2.6 : 1.4 });
   }

@@ -47,6 +47,10 @@
     janela.hidden = false;
     document.body.style.overflow = "hidden";
   }
+  window.abrirProjeto = function (titulo) {
+    const p = PROJETOS.find(function (x) { return x.titulo === titulo; });
+    if (p) abrir(p);
+  };
   function fechar() { janela.hidden = true; document.body.style.overflow = ""; }
   document.getElementById("fechar").addEventListener("click", fechar);
   demo.addEventListener("click", function () { if (demo.getAttribute("href") === "#contato") fechar(); });
