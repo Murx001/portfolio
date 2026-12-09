@@ -84,6 +84,14 @@ select:focus,input:focus{outline:none;border-color:var(--d)}
 .avs{color:#f59e0b;font-size:13px;margin:6px 0}
 .tag.t-sem{color:var(--s);border-color:var(--s)}
 @media(max-width:1000px){.real-top{grid-template-columns:1fr}}
+.cta-real{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:16px 0 4px;padding:16px 18px;background:linear-gradient(90deg,var(--d2),var(--d));color:#fff;border:0;font-family:Bahnschrift,Consolas,sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;box-shadow:0 0 28px rgba(76,195,240,.35);animation:pulsa 2.2s ease-in-out infinite}
+@keyframes pulsa{50%{box-shadow:0 0 44px rgba(76,195,240,.65)}}
+.modos{position:sticky;top:0;z-index:20;background:#050507;padding:10px 0;margin:0 0 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modo{padding:16px 10px;font-size:13px;font-weight:700;text-align:center}
+.modo[data-m=real]:not(.on){border-color:var(--d);color:var(--d);box-shadow:0 0 18px rgba(76,195,240,.3)}
+@media(min-width:700px){.cta-real{display:none}}
+@media(max-width:1000px){.real-top>.painel:nth-child(2){order:-1}}
+#modo-real{scroll-margin-top:70px}
 </style></head><body>
 <div class="demo-bar"><span>Demonstração de ferramenta de impressão · dados fictícios, nada é impresso nem enviado</span><a href="../index.html#catalogo">← Voltar ao catálogo</a></div>
 <div class="wrap">
@@ -91,6 +99,7 @@ select:focus,input:focus{outline:none;border-color:var(--d)}
   <h1>Etiqueta de envio + checklist <em>em uma só</em></h1>
   <p>Monte até <b>10 pedidos de teste</b> e veja como as duas páginas que o marketplace gera (etiqueta e lista de empacotamento) viram uma única etiqueta de 100×150 mm, pronta para a impressora térmica. Pedidos com 3 ou mais itens (kit) mantêm as etiquetas originais.</p>
  </div>
+ <button class="cta-real" id="cta-real" type="button">Tenho um arquivo: converter a minha etiqueta &rarr;</button>
  <div class="stats">
   <div class="stat"><b id="s-ped">0</b><span>pedidos de teste (máx. 10)</span></div>
   <div class="stat"><b id="s-antes">0</b><span>folhas no modo original</span></div>
@@ -240,8 +249,9 @@ $('zpl').onclick=async()=>{
 document.querySelectorAll('.modo').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.modo').forEach(x=>x.classList.toggle('on',x===b));
  $('modo-teste').hidden=b.dataset.m!=='teste';$('modo-real').hidden=b.dataset.m!=='real';
- if(b.dataset.m==='teste')desenha();else statsReal();
+ if(b.dataset.m==='teste')desenha();else{statsReal();$('modo-real').scrollIntoView({behavior:'smooth',block:'start'})}
 });
+$('cta-real').onclick=()=>document.querySelector('.modo[data-m=real]').click();
 let real={res:[],sel:0};
 const pausa=()=>new Promise(r=>setTimeout(r,0));
 function statsReal(){
