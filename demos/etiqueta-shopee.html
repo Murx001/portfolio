@@ -92,7 +92,7 @@ select:focus,input:focus{outline:none;border-color:var(--d)}
 @media(min-width:700px){.cta-real{display:none}}
 @media(max-width:1000px){.real-top>.painel:nth-child(2){order:-1}}
 #modo-real{scroll-margin-top:70px}
-</style></head><body>
+</style></head><body data-clarity-mask="True">
 <div class="demo-bar"><span>Demonstração de ferramenta de impressão · dados fictícios, nada é impresso nem enviado</span><a href="../index.html#catalogo">← Voltar ao catálogo</a></div>
 <div class="wrap">
  <div class="topo">
@@ -294,4 +294,5 @@ $('real-limpa').onclick=()=>{real={res:[],sel:0};$('res').innerHTML='';$('real-z
 $('real-zpl').onclick=async()=>baixar(await EtqCore.paraZpl(real.res),'etiquetas-convertidas.zpl');
 popula();pintaRasc();desenha();
 </script>
+<script src="../medicao.js?v=1"></script>
 </body></html>
