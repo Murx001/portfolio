@@ -166,5 +166,5 @@ desenha();
 </script>
 <script>/* simula pedidos entrando ao vivo */
 setInterval(function(){var v=document.querySelector(".kpi .v");if(!v||!/^R\$/.test(v.textContent)||v._feito===false)return;var n=parseInt(v.textContent.replace(/\D/g,""),10);if(!n)return;n+=Math.round(40+Math.random()*260);v.textContent="R$ "+n.toLocaleString("pt-BR");v.classList.remove("flash");void v.offsetWidth;v.classList.add("flash")},3500)</script>
-<script src="../medicao.js?v=1"></script>
+<script src="../medicao.js?v=2"></script>
 </body></html>

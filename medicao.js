@@ -44,11 +44,10 @@
   // Aviso, mostrado ate a pessoa responder
   if (guarda.ler("aviso-medicao")) return;
   var aviso = document.createElement("div");
-  aviso.style.cssText = "position:fixed;left:12px;bottom:12px;z-index:2147483000;max-width:min(300px,calc(100vw - 24px));padding:12px 14px;background:#0d0d0f;color:#e8e8ea;border:1px solid #2c2c33;font:13px/1.45 system-ui,sans-serif";
-  aviso.innerHTML = "Este site registra as visitas (Microsoft Clarity, com cookies) para melhorar as páginas." +
-    "<div style='margin-top:8px;display:flex;gap:8px'>" +
-    "<button type='button' data-r='ok' style='padding:5px 14px;background:#4cc3f0;color:#050505;border:0;cursor:pointer;font:inherit'>OK</button>" +
-    "<button type='button' data-r='nao' style='padding:5px 14px;background:none;color:#9a9aa3;border:1px solid #2c2c33;cursor:pointer;font:inherit'>Não registrar</button></div>";
+  aviso.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:2147483000;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 16px);padding:7px 10px;background:#0d0d0f;color:#e8e8ea;border:1px solid #2c2c33;font:12px/1.35 system-ui,sans-serif";
+  aviso.innerHTML = "<span>Registramos as visitas (cookies).</span>" +
+    "<button type='button' data-r='ok' style='padding:4px 12px;background:#4cc3f0;color:#050505;border:0;cursor:pointer;font:inherit'>OK</button>" +
+    "<button type='button' data-r='nao' style='padding:4px 0;background:none;color:#9a9aa3;border:0;text-decoration:underline;white-space:nowrap;cursor:pointer;font:inherit'>Não registrar</button>";
   aviso.addEventListener("click", function (e) {
     var resposta = e.target.getAttribute("data-r");
     if (!resposta) return;
